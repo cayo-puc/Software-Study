@@ -4,7 +4,7 @@
 
 ## 1. Definição e motivação
 
-Uma coloração própria de vértices atribui cores aos vértices de modo que extremidades de toda aresta tenham cores diferentes. O **número cromático** \(\chi(G)\) é o menor número de cores em uma coloração própria. Aplicações incluem alocação de horários, registradores de compilador e atribuição de canais sujeitos a interferência.
+Uma coloração própria de vértices atribui cores aos vértices de modo que extremidades de toda aresta tenham cores diferentes. O **número cromático** $\chi(G)$ é o menor número de cores em uma coloração própria. Aplicações incluem alocação de horários, registradores de compilador e atribuição de canais sujeitos a interferência.
 
 Modele cada tarefa como vértice e conflito como aresta; tarefas adjacentes não podem ocupar o mesmo horário. O modelo não decide sozinho restrições adicionais como duração e salas: elas exigem formulação mais rica.
 
@@ -22,25 +22,25 @@ para v na ordem escolhida:
     atribua a menor cor positiva fora de proibidas
 ```
 
-O resultado é sempre uma coloração própria, mas não necessariamente usa o mínimo de cores. Com listas de adjacência e marcação eficiente das cores proibidas, tempo usual \(O(V+E)\) por coloração (ou custo adicional dependente do máximo grau/cores).
+O resultado é sempre uma coloração própria, mas não necessariamente usa o mínimo de cores. Com listas de adjacência e marcação eficiente das cores proibidas, tempo usual $O(V+E)$ por coloração (ou custo adicional dependente do máximo grau/cores).
 
 ### Exemplo
 
 No caminho A–B–C–D, ordem A,B,C,D produz cores 1,2,1,2. Uma ordem diferente ainda usa no máximo duas neste caso. No ciclo ímpar C₅, guloso pode usar 3 cores, embora em certas ordens consiga a coloração mínima 3; um ciclo par precisa de 2.
 
-Para qualquer grafo, o guloso usa no máximo \(\Delta+1\), onde \(\Delta\) é grau máximo: ao colorir um vértice há no máximo Δ cores presentes em seus vizinhos, então uma entre Δ+1 está livre.
+Para qualquer grafo, o guloso usa no máximo $\Delta+1$, onde $\Delta$ é grau máximo: ao colorir um vértice há no máximo Δ cores presentes em seus vizinhos, então uma entre Δ+1 está livre.
 
 ## 3. Welsh–Powell
 
-Heurística gulosa que ordena vértices por grau decrescente e depois aplica as cores sucessivamente: para uma cor, percorre a lista e pinta cada vértice que não é adjacente a nenhum já pintado com aquela cor; então inicia outra cor para os restantes. Empates de grau podem ser resolvidos arbitrariamente e alterar o resultado. Ela busca uma boa coloração, mas não garante \(\chi(G)\).
+Heurística gulosa que ordena vértices por grau decrescente e depois aplica as cores sucessivamente: para uma cor, percorre a lista e pinta cada vértice que não é adjacente a nenhum já pintado com aquela cor; então inicia outra cor para os restantes. Empates de grau podem ser resolvidos arbitrariamente e alterar o resultado. Ela busca uma boa coloração, mas não garante $\chi(G)$.
 
 Exemplo no caminho A–B–C–D: graus B=C=2, A=D=1. Com ordem B,C,A,D, cor 1 em B e D; cor 2 em C e A. Resultado próprio com duas cores.
 
 ## 4. Limites e aplicações
 
-- Clique de tamanho r exige ao menos r cores: \(\omega(G)\le\chi(G)\).
-- Guloso dá limite superior \(\chi(G)\le\Delta+1\).
-- Para grafo planar, o teorema das quatro cores garante \(\chi(G)\le4\); isso é resultado mais forte e específico.
+- Clique de tamanho r exige ao menos r cores: $\omega(G)\le\chi(G)$.
+- Guloso dá limite superior $\chi(G)\le\Delta+1$.
+- Para grafo planar, o teorema das quatro cores garante $\chi(G)\le4$; isso é resultado mais forte e específico.
 - Minimizar a coloração é NP-difícil em geral, razão para heurísticas práticas.
 
 Na coloração de mapas, estados/regiões tornam-se vértices e fronteiras compartilhadas tornam-se arestas do grafo dual. A apostila de [planaridade](Planaridade/PlanaridadeEmGrafos.md) aborda essa relação e imagens correspondentes.

@@ -4,9 +4,9 @@
 
 ## 1. Rede de fluxo
 
-Uma rede é um dígrafo com fonte s, sorvedouro t e capacidade não negativa \(c(u,v)\) em cada arco. Um fluxo \(f\) satisfaz:
+Uma rede é um dígrafo com fonte s, sorvedouro t e capacidade não negativa $c(u,v)$ em cada arco. Um fluxo $f$ satisfaz:
 
-1. **Capacidade:** \(0\le f(u,v)\le c(u,v)\).
+1. **Capacidade:** $0\le f(u,v)\le c(u,v)$.
 2. **Conservação:** para todo vértice interno v, fluxo que entra = fluxo que sai.
 
 O valor do fluxo é o fluxo líquido que sai de s (equivalentemente, entra em t). Busca-se maximizá-lo. Aplicações: banda de rede, alocação, logística e capacidade de produção.
@@ -17,11 +17,13 @@ O valor do fluxo é o fluxo líquido que sai de s (equivalentemente, entra em t)
 
 **Figura 1.** Cada rótulo mostra fluxo/capacidade. A conservação vale: em a entram e saem 3; em b entram e saem 2; em c entram 5 e saem 5. Na fonte saem 5 e no sorvedouro entram 5. Como os dois arcos que saem da fonte estão saturados, não há caminho aumentante a partir de s; o fluxo de valor 5 é máximo.
 
-O residual indica quanto fluxo ainda pode ser enviado. Para arco u→v, capacidade residual direta é \(c(u,v)-f(u,v)\); também existe arco reverso v→u com residual \(f(u,v)\), que permite desfazer parte de uma decisão anterior. Um **caminho aumentante** de s a t usa somente arcos de capacidade residual positiva. Aumente pelo gargalo, o menor residual no caminho.
+Essa figura é uma rede ilustrativa própria. O exemplo numérico a seguir usa outra rede para tornar visível como Ford–Fulkerson pode precisar de um caminho aumentante adicional.
+
+O residual indica quanto fluxo ainda pode ser enviado. Para arco u→v, capacidade residual direta é $c(u,v)-f(u,v)$; também existe arco reverso v→u com residual $f(u,v)$, que permite desfazer parte de uma decisão anterior. Um **caminho aumentante** de s a t usa somente arcos de capacidade residual positiva. Aumente pelo gargalo, o menor residual no caminho.
 
 ## 3. Ford–Fulkerson
 
-Comece com fluxo zero. Enquanto existir caminho aumentante, envie nele o gargalo e atualize a rede residual. Quando não houver caminho, o fluxo é máximo (teorema fluxo máximo/corte mínimo). Com capacidades inteiras e busca por caminho simples, termina; com capacidades irracionais, variantes de escolha podem não terminar. O tempo depende do valor do fluxo para implementação básica, tipicamente \(O(E\cdot |f^*|)\) com capacidades inteiras e aumento unitário no pior caso, logo pseudo-polinomial.
+Comece com fluxo zero. Enquanto existir caminho aumentante, envie nele o gargalo e atualize a rede residual. Quando não houver caminho, o fluxo é máximo (teorema fluxo máximo/corte mínimo). Com capacidades inteiras e busca por caminho simples, termina; com capacidades irracionais, variantes de escolha podem não terminar. O tempo depende do valor do fluxo para implementação básica, tipicamente $O(E\cdot |f^*|)$ com capacidades inteiras e aumento unitário no pior caso, logo pseudo-polinomial.
 
 ### Exemplo calculado
 
@@ -35,11 +37,11 @@ Valor total 5. A capacidade total que sai de s também é 5, portanto nenhum flu
 
 ## 4. Edmonds–Karp
 
-É Ford–Fulkerson escolhendo sempre um caminho aumentante com menor número de arestas por BFS na rede residual. A escolha torna a complexidade polinomial: \(O(VE^2)\). Serve para qualquer capacidade não negativa; útil para redes pequenas/médias e demonstração conceitual. Cada atualização precisa manter corretamente os arcos reversos residuais.
+É Ford–Fulkerson escolhendo sempre um caminho aumentante com menor número de arestas por BFS na rede residual. A escolha torna a complexidade polinomial: $O(VE^2)$. Serve para qualquer capacidade não negativa; útil para redes pequenas/médias e demonstração conceitual. Cada atualização precisa manter corretamente os arcos reversos residuais.
 
 ## 5. Dinic
 
-Dinic também usa BFS para formar níveis (distância em arestas a partir de s) e depois envia **fluxo bloqueador** por caminhos que avançam de nível em nível, até não haver mais caminho no grafo de níveis. Repete construção de níveis. Complexidade geral \(O(V^2E)\); há limites melhores em classes específicas, mas não são necessários para a implementação introdutória. Em grafos esparsos costuma ser competitivo.
+Dinic também usa BFS para formar níveis (distância em arestas a partir de s) e depois envia **fluxo bloqueador** por caminhos que avançam de nível em nível, até não haver mais caminho no grafo de níveis. Repete construção de níveis. Complexidade geral $O(V^2E)$; há limites melhores em classes específicas, mas não são necessários para a implementação introdutória. Em grafos esparsos costuma ser competitivo.
 
 ## 6. Corte mínimo e leitura do resultado
 

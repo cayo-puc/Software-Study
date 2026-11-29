@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300">
-<rect width="820" height="300" rx="16" fill="#f7f9fc"/><g stroke="#47627f" stroke-width="4">
-<path d="M150 150L330 70M150 150L330 230M330 70L510 150M330 230L510 150M510 150L690 150"/></g>
-<g fill="#fff" stroke="#193b5a" stroke-width="4"><circle cx="150" cy="150" r="28"/><circle cx="330" cy="70" r="28"/><circle cx="330" cy="230" r="28"/><circle cx="510" cy="150" r="28"/><circle cx="690" cy="150" r="28"/></g>
-<g font-family="Arial,sans-serif" font-size="23" text-anchor="middle" fill="#162b3f"><text x="150" y="158">A</text><text x="330" y="78">B</text><text x="330" y="238">C</text><text x="510" y="158">D</text><text x="690" y="158">E</text></g>
-<g font-family="Arial,sans-serif" font-size="16" fill="#34495e"><text x="240" y="95">AB</text><text x="240" y="215">AC</text><text x="425" y="94">BD</text><text x="425" y="215">CD</text><text x="595" y="137">DE</text></g>
-<text x="410" y="284" font-family="Arial,sans-serif" font-size="17" text-anchor="middle" fill="#34495e">Grafo não direcionado: V={A,B,C,D,E}; E={AB,AC,BD,CD,DE}</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300">
+<rect width="760" height="300" rx="16" fill="#f7f9fc"/><g stroke="#47627f" stroke-width="4">
+<path d="M170 150L340 70M170 150L340 230M340 70L510 150M340 230L510 150"/></g>
+<g fill="#fff" stroke="#193b5a" stroke-width="4"><circle cx="170" cy="150" r="28"/><circle cx="340" cy="70" r="28"/><circle cx="340" cy="230" r="28"/><circle cx="510" cy="150" r="28"/></g>
+<g font-family="Arial,sans-serif" font-size="23" text-anchor="middle" fill="#162b3f"><text x="170" y="158">A</text><text x="340" y="78">B</text><text x="340" y="238">C</text><text x="510" y="158">D</text></g>
+<g font-family="Arial,sans-serif" font-size="16" fill="#34495e"><text x="245" y="95">AB</text><text x="245" y="215">AC</text><text x="420" y="95">BC</text><text x="420" y="215">CD</text></g>
+<text x="380" y="284" font-family="Arial,sans-serif" font-size="17" text-anchor="middle" fill="#34495e">V = {A, B, C, D}; E = {AB, AC, BC, CD}</text></svg>

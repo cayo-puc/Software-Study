@@ -1,22 +1,35 @@
 # Percursos especiais e árvores
 
 > **Aulas identificadas:** grafos Hamiltonianos e Eulerianos/Fleury (10), material sobre árvores e ordenação topológica por DFS/Kahn. Propriedades, algoritmos e exercícios são explicações complementares quando não identificadas como título literal do slide.
+>
+> **Notas pessoais integradas:** acrescentei a motivação histórica de Euler e as condições de paridade dos graus para percursos Eulerianos, explicando a diferença entre percorrer arestas e visitar vértices.
 
 ## 1. Percursos Eulerianos e Hamiltonianos
 
 Um **circuito Euleriano** percorre cada aresta exatamente uma vez e retorna à origem; um **caminho Euleriano** percorre cada aresta uma vez sem exigir retorno. Um **ciclo Hamiltoniano** visita cada vértice exatamente uma vez e retorna ao início; um caminho Hamiltoniano visita cada vértice uma vez. Euler trata de **arestas**, Hamilton de **vértices**.
 
+O problema histórico das pontes de Königsberg pergunta se seria possível caminhar pela cidade cruzando cada ponte exatamente uma vez. Ao trocar cada região por vértice e cada ponte por aresta, a pergunta vira: “o grafo tem caminho Euleriano?”. Isso explica a origem da ideia de modelar um problema real com vértices e arestas; a pergunta não é sobre visitar cada região uma única vez.
+
 ### Condições úteis em grafos não direcionados
 
 Desconsiderando vértices isolados, um grafo conexo tem circuito Euleriano se e somente se todos os vértices têm grau par. Tem caminho Euleriano aberto se e somente se exatamente dois vértices têm grau ímpar. Vértices ímpares são extremos possíveis.
 
+**Por que a paridade aparece?** Em cada visita a um vértice intermediário, uma aresta usada para chegar precisa ser acompanhada por outra ainda não usada para sair. As arestas incidentes, portanto, formam pares. Num circuito, isso vale inclusive para a origem, então todos os graus são pares. Num caminho aberto, só início e fim ficam com uma incidência sem par; por isso exatamente dois vértices podem ter grau ímpar.
+
 Exemplo: no caminho A–B–C–D, graus 1,2,2,1, então existe trilha Euleriana aberta de A a D, mas não circuito. Num ciclo, todos têm grau 2 e o próprio ciclo é Euleriano.
+
+Checklist antes de tentar construir um percurso Euleriano:
+
+1. Ignore vértices isolados: eles não participam de arestas.
+2. Verifique se os vértices de grau positivo ficam numa única componente.
+3. Conte os graus ímpares: zero significa circuito; dois significa caminho aberto; qualquer outro número significa que não existe percurso Euleriano.
+4. A contagem decide se existe; um algoritmo como Fleury encontra a sequência.
 
 Não há condição simples igualmente eficiente e necessária/suficiente para Hamiltonianidade em grafos gerais; decidir o ciclo Hamiltoniano é NP-completo. Critérios conhecidos são suficientes, não testes universais.
 
 ## 2. Algoritmo de Fleury
 
-Fleury constrói uma trilha Euleriana escolhendo a cada passo uma aresta disponível que não seja ponte, exceto quando não houver alternativa. Remove a aresta usada e segue até consumir todas. A regra evita abandonar prematuramente uma parte restante do grafo. Implementação ingênua que testa ponte a cada passo pode ser lenta, aproximadamente \(O(E^2)\); Hierholzer é alternativa linear \(O(V+E)\) (complemento).
+Fleury constrói uma trilha Euleriana escolhendo a cada passo uma aresta disponível que não seja ponte, exceto quando não houver alternativa. Remove a aresta usada e segue até consumir todas. A regra evita abandonar prematuramente uma parte restante do grafo. Implementação ingênua que testa ponte a cada passo pode ser lenta, aproximadamente $O(E^2)$; Hierholzer é alternativa linear $O(V+E)$ (complemento).
 
 ### Exemplo
 
@@ -32,12 +45,12 @@ Uma **árvore** é um grafo não direcionado conexo e acíclico. Para grafo fini
 
 - conexo e sem ciclos;
 - entre todo par de vértices existe exatamente um caminho simples;
-- conexo e tem \(n-1\) arestas;
-- acíclico e tem \(n-1\) arestas.
+- conexo e tem $n-1$ arestas;
+- acíclico e tem $n-1$ arestas.
 
-Uma prova da contagem: toda árvore com pelo menos dois vértices tem folha (por exemplo, ponta de um caminho simples máximo). Remova essa folha e sua única aresta; sobra uma árvore menor. Por indução, arestas \((n-2)+1=n-1\). Para demonstrar unicidade de caminho, dois caminhos distintos entre o mesmo par formariam ciclo.
+Uma prova da contagem: toda árvore com pelo menos dois vértices tem folha (por exemplo, ponta de um caminho simples máximo). Remova essa folha e sua única aresta; sobra uma árvore menor. Por indução, arestas $(n-2)+1=n-1$. Para demonstrar unicidade de caminho, dois caminhos distintos entre o mesmo par formariam ciclo.
 
-Uma **floresta** é acíclica, possivelmente desconexa; com n vértices e c componentes, tem \(n-c\) arestas. Em árvore com n≥2, há pelo menos duas folhas.
+Uma **floresta** é acíclica, possivelmente desconexa; com n vértices e c componentes, tem $n-c$ arestas. Em árvore com n≥2, há pelo menos duas folhas.
 
 ### Enraizamento e vocabulário
 
@@ -58,7 +71,7 @@ Uma **ordenação topológica** de um dígrafo coloca u antes de v para cada arc
 3. Insira vértices que chegam a grau zero.
 4. Se foram emitidos menos de V vértices, há ciclo; senão, a lista é uma ordenação.
 
-Tempo \(O(V+E)\). Em DAG, sempre há pelo menos um vértice de grau zero: se todos tivessem predecessor, seguir predecessores indefinidamente num grafo finito encontraria ciclo.
+Tempo $O(V+E)$. Em DAG, sempre há pelo menos um vértice de grau zero: se todos tivessem predecessor, seguir predecessores indefinidamente num grafo finito encontraria ciclo.
 
 ### Exemplo resolvido
 
@@ -69,7 +82,7 @@ Dependências: A→C, B→C, C→D. Inicialmente graus de entrada A=0, B=0, C=2,
 ## 6. Exercícios
 
 1. Árvore com 12 vértices: quantas arestas? **Resposta:** 11.
-2. Grafo conexo com 9 vértices e 8 arestas: se é simples? Ele é árvore? **Resposta:** sim, conexo e \(m=n-1\), portanto acíclico.
+2. Grafo conexo com 9 vértices e 8 arestas: se é simples? Ele é árvore? **Resposta:** sim, conexo e $m=n-1$, portanto acíclico.
 3. Para ciclo Euleriano, todos os graus precisam ser pares; essa condição garante ciclo Hamiltoniano? **Resposta:** não; Euler e Hamilton impõem requisitos diferentes.
 4. Se Kahn termina com 4 de 5 vértices, o que se conclui? **Resposta:** há ciclo (ao menos um subgrafo residual cíclico).
 

@@ -38,8 +38,9 @@ Os números 11 e 18–20 não aparecem no conjunto encontrado. Isso registra ape
 
 - **Conteúdo de aula confirmado pelo acervo:** assunto declarado nos títulos dos PDFs listados. A sequência nominal foi mantida, com materiais sem número encaixados pelo tema.
 - **Complementação didática:** definições formais, explicações, pseudocódigo, exemplos novos, demonstrações curtas e complexidades incluídas nos cadernos. Não são transcrições dos slides.
-- **Recursos visuais:** a apostila de planaridade já usa diagramas SVG próprios e imagens identificadas como slides 31, 32 e 36 em [`Planaridade/assets/planaridade/`](Planaridade/assets/planaridade/). Os outros PDFs permanecem como fonte visual original; não foram extraídas imagens porque as ferramentas de extração de PDF não estão disponíveis neste ambiente.
-- **Atualização visual:** os cadernos agora incluem diagramas SVG didáticos em [`imagens/`](imagens/), com caption e explicação junto ao tópico. [`Slides/dfs-slide-03.png`](Slides/dfs-slide-03.png) é renderização da página 3 do PDF de DFS e está identificada como figura de aula no caderno. Os demais diagramas são novos, construídos para os exemplos descritos e não atribuídos ao professor.
+- **Recursos visuais:** a apostila de planaridade preserva imagens dos slides 31, 32 e 36 em [`Planaridade/assets/planaridade/`](Planaridade/assets/planaridade/). Renderizações identificadas dos slides foram incluídas para DFS (página 3), Dijkstra (página 30), Prim (página 30) e Kruskal (página 50), sempre com origem indicada junto à imagem no caderno. Os demais PDFs permanecem disponíveis como fonte original.
+- **Diagramas didáticos:** arquivos SVG em [`imagens/`](imagens/) ajudam a explicar fundamentos, matrizes, grafos bipartidos, percursos, componentes, fluxo e coloração. Cada diagrama acompanha o exemplo descrito e não é atribuído ao professor.
+- **Anotações pessoais:** conceitos legíveis nas fotos do caderno foram transcritos e desenvolvidos nos cadernos de fundamentos, caminhos/buscas e percursos/árvores; as imagens manuscritas serviram como fonte do aluno, não como conteúdo dos slides.
 - **Referências adicionais:** livros clássicos indicados no caderno de referências. Para exemplos e detalhes efetivamente cobrados em aula, consultar sempre o PDF correspondente.
 
 ## Exercícios e revisão
