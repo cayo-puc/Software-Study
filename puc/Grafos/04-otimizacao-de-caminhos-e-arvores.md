@@ -4,7 +4,13 @@
 
 ## 1. Caminho mínimo
 
+![Rede ponderada usada para ilustrar uma rota de menor custo.](imagens/rede-ponderada.svg)
+
+**Figura 1.** Na rede não direcionada mostrada, o caminho S–A–C–T custa 4+2+1=7; S–B–S não é um caminho simples até T, e S–B–C–T custa 1+5+1=7. Pesos indicam custo e não distância visual. O exemplo serve para acompanhar relaxamentos de Dijkstra.
+
 Em grafo ponderado, o custo de um caminho é a soma dos pesos das arestas. Caminho mínimo entre s e t tem menor custo entre os caminhos válidos. A escolha do algoritmo depende de direção, sinal dos pesos e se queremos uma origem ou todos os pares.
+
+Formalmente, para caminho \(P=(v_0=s,v_1,\ldots,v_k=t)\), seu custo é \(w(P)=\sum_{i=0}^{k-1}w(v_i,v_{i+1})\). Distância \(\delta(s,t)\) é o mínimo desses custos; se não existe caminho, vale \(+\infty\). Com ciclos negativos alcançáveis que também levam ao destino, não há mínimo finito: é possível reduzir o custo repetindo o ciclo.
 
 | Algoritmo | Cenário | Tempo típico com representação indicada | Peso negativo? |
 |---|---|---:|---|
@@ -30,6 +36,8 @@ enquanto fila não vazia:
 
 Com heap binário e lista de adjacência: \(O((V+E)\log V)\); memória \(O(V+E)\). Não use em presença de aresta negativa: pode finalizar uma distância cedo demais.
 
+**Invariante de correção:** quando o algoritmo extrai u com menor rótulo provisório, esse rótulo é a distância verdadeira. Suponha que exista caminho mais barato até u. Considere nesse caminho o primeiro vértice x ainda não fixado e seu predecessor y, que já foi fixado. Ao processar y, o algoritmo relaxou y–x; como todos os pesos são não negativos, o prefixo até x não custa mais que o caminho completo até u. Isso contradiz u ser o rótulo mínimo extraído. A hipótese de pesos não negativos entra exatamente nesse argumento.
+
 ### Exemplo passo a passo
 
 Arestas não direcionadas: S–A(4), S–B(1), B–A(2), A–T(1), B–T(5). Inicialize S=0; os demais ∞.
@@ -44,6 +52,8 @@ Arestas não direcionadas: S–A(4), S–B(1), B–A(2), A–T(1), B–T(5). Ini
 Para origem s, relaxe todas as arestas repetidamente V−1 vezes. Um caminho simples usa no máximo V−1 arestas; cada passagem propaga caminhos com mais uma aresta. Uma passagem adicional que ainda reduz distância revela ciclo de peso negativo alcançável a partir de s. Ciclos negativos tornam indefinido o custo mínimo para vértices alcançáveis a partir deles.
 
 Tempo \(O(VE)\), espaço \(O(V)\) além das arestas. Pare antes se uma passagem não alterar nenhuma distância.
+
+**Por que V−1 passagens?** Um caminho mínimo quando não há ciclo negativo pode ser escolhido simples: se repetisse um vértice, conteria ciclo de peso não negativo que poderia ser removido sem aumentar o custo. Caminho simples tem no máximo V−1 arestas. Cada rodada permite que a melhor informação avance ao menos mais uma aresta; por isso V−1 rodadas bastam. Para que a detecção funcione, ignore relaxamentos partindo de distância infinita.
 
 ### Exemplo do peso negativo
 
@@ -66,9 +76,17 @@ para k = 1..V:
 
 Tempo \(O(V^3)\), espaço \(O(V^2)\). Aceita pesos negativos, mas não ciclos negativos: ao fim, \(D[v][v]<0\) indica que existe ciclo negativo envolvendo v. Use infinito com cuidado para não somar valores que causem overflow; pule a atualização quando um trecho for inalcançável.
 
+**Interpretação da programação dinâmica:** após a iteração k, \(D[i][j]\) representa o menor custo entre i e j usando apenas vértices intermediários dentre os já processados. Um caminho ótimo ou não usa k, mantendo o valor anterior, ou usa k e pode ser dividido em i→k e k→j; a recorrência compara essas duas possibilidades. Para reconstruir caminhos, guarde também um próximo vértice ou predecessor sempre que a distância melhorar.
+
 ## 5. Árvore geradora mínima (AGM)
 
+![Grafo ponderado e uma árvore geradora mínima destacada em verde.](imagens/ag-mst.svg)
+
+**Figura 2.** A árvore verde conecta todos os cinco vértices sem ciclo. Seu custo é 1+2+3+2=8. As conexões cinzas continuam disponíveis no grafo original, mas não fazem parte da árvore selecionada. Uma AGM minimiza a soma global, não necessariamente cada rota individual.
+
 Em grafo não direcionado, conexo e ponderado, uma AGM é árvore que cobre todos os vértices e minimiza a soma dos pesos. Não é caminho mínimo entre todos os pares: otimiza o custo total da rede de conexão. Se o grafo for desconexo, obtém-se floresta geradora mínima.
+
+Se todos os pesos forem distintos, a AGM é única. Com pesos repetidos, pode haver várias árvores ótimas. Uma AGM em n vértices tem exatamente n−1 arestas; se a seleção de n−1 arestas formar ciclo, então alguma componente ficará desconectada, portanto não é árvore geradora.
 
 ### Kruskal
 
@@ -77,6 +95,8 @@ Ordene arestas por peso; percorra nessa ordem, adicionando uma aresta se unir co
 ### Prim
 
 Cresce uma árvore a partir de um vértice: a cada passo escolhe aresta de menor peso que sai da árvore para um vértice fora dela. Com heap e lista de adjacência, \(O(E\log V)\). Para grafos desconexos, reinicie por componente se quiser floresta.
+
+**Justificativa comum (propriedade do corte):** para qualquer corte que separa vértices já conectados dos ainda não conectados, uma aresta de menor peso que cruza esse corte é segura: existe uma AGM contendo-a. Se uma AGM ótima não a contiver, adicionar a aresta cria um ciclo; nesse ciclo há outra aresta atravessando o mesmo corte, de peso igual ou maior. Trocá-la pela aresta escolhida mantém conectividade e não aumenta custo. Kruskal aplica essa ideia aos componentes atuais; Prim, ao corte entre a árvore em crescimento e o restante.
 
 ### Exemplo comum
 

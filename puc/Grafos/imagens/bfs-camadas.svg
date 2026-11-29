@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360">
+<rect width="820" height="360" rx="16" fill="#f7f9fc"/><g stroke="#74869a" stroke-width="4"><path d="M120 180L310 100M120 180L310 260M310 100L510 100M310 260L510 260M510 100L700 180M510 260L700 180M310 100L510 260"/></g>
+<g fill="#e8f0fb" stroke="#244b70" stroke-width="4"><circle cx="120" cy="180" r="30"/><circle cx="310" cy="100" r="30"/><circle cx="310" cy="260" r="30"/><circle cx="510" cy="100" r="30"/><circle cx="510" cy="260" r="30"/><circle cx="700" cy="180" r="30"/></g>
+<g font-family="Arial" font-size="21" text-anchor="middle" fill="#19344e"><text x="120" y="188">s</text><text x="310" y="108">a</text><text x="310" y="268">b</text><text x="510" y="108">c</text><text x="510" y="268">d</text><text x="700" y="188">t</text></g>
+<g font-family="Arial" font-size="16" text-anchor="middle" fill="#40566b"><text x="120" y="230">dist 0</text><text x="310" y="55">dist 1</text><text x="310" y="318">dist 1</text><text x="510" y="55">dist 2</text><text x="510" y="318">dist 2</text><text x="700" y="230">dist 3</text></g>
+<text x="410" y="340" font-family="Arial" font-size="17" text-anchor="middle" fill="#34495e">BFS avança por camadas de distância em arestas; aresta b–c não altera as distâncias.</text></svg>

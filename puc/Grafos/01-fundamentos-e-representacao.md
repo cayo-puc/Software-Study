@@ -10,6 +10,10 @@ Historicamente, a disciplina costuma ser introduzida pelo problema das pontes de
 
 ## 2. Definição e vocabulário
 
+![Grafo simples não direcionado usado nos exemplos: cada linha é uma aresta entre dois vértices nomeados.](imagens/grafo-exemplo.svg)
+
+**Figura 1.** Grafo de cinco vértices e cinco arestas. A imagem mostra a estrutura abstrata: comprimentos e posição não carregam significado. Por exemplo, A e D não são adjacentes embora estejam visualmente perto; a adjacência é determinada pelo conjunto E.
+
 Um **grafo não direcionado** é um par \(G=(V,E)\), onde \(V\) é um conjunto finito de vértices e \(E\) é um conjunto de pares não ordenados de vértices. Um **grafo direcionado** usa pares ordenados, chamados arcos. A ordem dos elementos de um par não direcionado não importa; no arco \((u,v)\), importa.
 
 - **Ordem:** \(|V|=n\), quantidade de vértices.
@@ -89,6 +93,19 @@ A&1&1&0&0\\ B&1&0&1&0\\ C&0&1&1&1\\ D&0&0&0&1
 \]
 
 Cada coluna tem dois 1s para uma aresta simples não direcionada. Uma convenção para dígrafos usa −1 na origem e +1 no destino; declare qual convenção adota. A representação enfatiza quais vértices participam de cada aresta.
+
+### Conferência cruzada das representações
+
+Para o grafo desenhado acima, a lista de adjacência de A é B,C; a linha A da matriz de adjacência tem 1 apenas nas colunas B,C; na matriz de incidência, as linhas A têm 1 nas colunas das arestas AB e AC. Cada formato codifica as mesmas cinco arestas, apenas organiza a informação de maneira diferente. O vértice E tem grau 1, logo aparece uma única vez na lista de vizinhos de D e a linha/coluna correspondente da matriz de adjacência contém só um 1.
+
+| Operação | Lista de adjacência | Matriz de adjacência |
+|---|---|---|
+| Percorrer vizinhos de v | \(O(d(v))\) | \(O(V)\) para varrer linha |
+| Consultar se u–v existe | até \(O(d(u))\) | \(O(1)\) |
+| Inserir aresta não direcionada | amortizado \(O(1)\) por extremo | \(O(1)\) em duas células |
+| Memória em rede esparsa | proporcional a V+E | proporcional a V² |
+
+Em um dígrafo, a linha u da matriz registra arcos que **saem** de u e a coluna v registra arcos que **entram** em v. A matriz deixa de ser necessariamente simétrica. Em grafo com arestas paralelas, armazenar apenas 0/1 perde a multiplicidade; use contagem ou estrutura de multigrafo.
 
 | Representação | Espaço | Consulta de adjacência | Uso típico |
 |---|---:|---:|---|

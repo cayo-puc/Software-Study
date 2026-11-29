@@ -13,6 +13,10 @@ O valor do fluxo é o fluxo líquido que sai de s (equivalentemente, entra em t)
 
 ## 2. Rede residual e caminho aumentante
 
+![Rede de fluxo didática com rótulos fluxo/capacidade em uma solução de valor cinco.](imagens/rede-fluxo.svg)
+
+**Figura 1.** Cada rótulo mostra fluxo/capacidade. A conservação vale: em a entram e saem 3; em b entram e saem 2; em c entram 5 e saem 5. Na fonte saem 5 e no sorvedouro entram 5. Como os dois arcos que saem da fonte estão saturados, não há caminho aumentante a partir de s; o fluxo de valor 5 é máximo.
+
 O residual indica quanto fluxo ainda pode ser enviado. Para arco u→v, capacidade residual direta é \(c(u,v)-f(u,v)\); também existe arco reverso v→u com residual \(f(u,v)\), que permite desfazer parte de uma decisão anterior. Um **caminho aumentante** de s a t usa somente arcos de capacidade residual positiva. Aumente pelo gargalo, o menor residual no caminho.
 
 ## 3. Ford–Fulkerson

@@ -24,6 +24,10 @@ Considere o ciclo A–B–C–D–A. Todos os graus são pares. Iniciando em A, 
 
 ## 3. Árvores
 
+![Árvore enraizada com raiz r, dois níveis de descendentes e quatro folhas.](imagens/arvore-enraizada.svg)
+
+**Figura 1.** A estrutura tem sete vértices e seis arestas, é conexa e não contém ciclo; portanto, é uma árvore. A raiz r tem filhos a e b. Os vértices c,d,e,f são folhas nesta árvore enraizada. Em algoritmo, esse desenho também pode ser a árvore produzida por uma busca, embora a raiz seja uma escolha de orientação e não uma propriedade de árvore não enraizada.
+
 Uma **árvore** é um grafo não direcionado conexo e acíclico. Para grafo finito, são equivalentes:
 
 - conexo e sem ciclos;
@@ -59,6 +63,8 @@ Tempo \(O(V+E)\). Em DAG, sempre há pelo menos um vértice de grau zero: se tod
 ### Exemplo resolvido
 
 Dependências: A→C, B→C, C→D. Inicialmente graus de entrada A=0, B=0, C=2, D=1. Emita A e B (a ordem entre eles pode variar); C passa a 0 e é emitido; então D. Resultado A,B,C,D. Também B,A,C,D é válido. DFS oferece outro método: em DAG, ordenar por tempo decrescente de término; uma aresta de retorno detecta ciclo.
+
+**Como conferir uma ordem candidata:** percorra todos os arcos e confirme que a origem sempre aparece antes do destino. Se qualquer arco apontar para uma posição anterior, a ordem não respeita a dependência. Uma ordem válida não precisa ser única: tarefas sem caminho de dependência entre si podem trocar de posição.
 
 ## 6. Exercícios
 

@@ -39,6 +39,7 @@ Os números 11 e 18–20 não aparecem no conjunto encontrado. Isso registra ape
 - **Conteúdo de aula confirmado pelo acervo:** assunto declarado nos títulos dos PDFs listados. A sequência nominal foi mantida, com materiais sem número encaixados pelo tema.
 - **Complementação didática:** definições formais, explicações, pseudocódigo, exemplos novos, demonstrações curtas e complexidades incluídas nos cadernos. Não são transcrições dos slides.
 - **Recursos visuais:** a apostila de planaridade já usa diagramas SVG próprios e imagens identificadas como slides 31, 32 e 36 em [`Planaridade/assets/planaridade/`](Planaridade/assets/planaridade/). Os outros PDFs permanecem como fonte visual original; não foram extraídas imagens porque as ferramentas de extração de PDF não estão disponíveis neste ambiente.
+- **Atualização visual:** os cadernos agora incluem diagramas SVG didáticos em [`imagens/`](imagens/), com caption e explicação junto ao tópico. [`Slides/dfs-slide-03.png`](Slides/dfs-slide-03.png) é renderização da página 3 do PDF de DFS e está identificada como figura de aula no caderno. Os demais diagramas são novos, construídos para os exemplos descritos e não atribuídos ao professor.
 - **Referências adicionais:** livros clássicos indicados no caderno de referências. Para exemplos e detalhes efetivamente cobrados em aula, consultar sempre o PDF correspondente.
 
 ## Exercícios e revisão

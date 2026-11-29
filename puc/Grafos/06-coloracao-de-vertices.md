@@ -10,6 +10,10 @@ Modele cada tarefa como vértice e conflito como aresta; tarefas adjacentes não
 
 ## 2. Guloso
 
+![Coloração própria de um grafo: extremidades de cada aresta têm cores distintas.](imagens/coloracao-gulosa.svg)
+
+**Figura 1.** A imagem mostra uma coloração válida com duas cores. Na ordem A,B,C,D,E, o guloso dá azul a A, laranja a B; C não pode usar azul, pois é adjacente a A, e recebe laranja. D pode usar azul, pois seus vizinhos B e C são laranja; E recebe laranja, pois é adjacente a D. Confira cada aresta: suas extremidades têm cores diferentes.
+
 Em uma ordem escolhida, atribua a cada vértice a menor cor positiva ainda não usada por seus vizinhos já coloridos.
 
 ```text
