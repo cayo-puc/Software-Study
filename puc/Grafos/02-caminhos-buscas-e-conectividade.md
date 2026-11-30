@@ -75,6 +75,74 @@ O caminho encontrado até F é A–B–D–F. Há outro caminho de mesmo comprim
 
 Essa execução também mostra o efeito da ordem de vizinhos: o destino pode ter mais de um predecessor válido com a mesma distância mínima. BFS escolhe o primeiro encontrado, não necessariamente um caminho “único”.
 
+### Tipos de aresta
+
+Durante uma busca em largura em um grafo não direcionado, a aresta `{v, w}` pode ser rotulada de uma das seguintes quatro formas:
+
+- **Aresta de árvore ou pai:** quando a aresta `{v, w}` é usada para visitar `w` pela 1ª vez, isto é, caso `nível[w] = nível[v] + 1` e `pai[w] = v`.
+
+- **Aresta de tio:** caso `nível[w] = nível[v] + 1` e `pai[w] ≠ v`.
+
+- **Aresta de irmão:** caso `nível[w] = nível[v]` e `pai[w] = pai[v]`.
+
+- **Aresta de primo:** caso `nível[w] = nível[v]` e `pai[w] ≠ pai[v]`.
+
+**Atenção:** as classificações de avanço e cruzamento são utilizadas na DFS de grafos direcionados, não na BFS.
+
+### BFS e grafos bipartidos
+
+Um grafo é bipartido quando podemos dividir seus vértices em dois conjuntos, de maneira que nenhuma aresta conecte dois vértices do mesmo conjunto.
+
+Uma forma de identificar isso é utilizar os níveis da BFS.
+
+Se todas as arestas conectarem níveis de paridades diferentes, o grafo é bipartido!!!
+
+**E quando aparece uma aresta entre vértices do mesmo nível?**
+
+Imagine que temos uma aresta entre B e C, sendo ambos do nível 1.
+
+O caminho pela árvore BFS seria:
+
+A → B
+
+A → C
+
+E agora temos a aresta B → C.
+
+Isso forma um ciclo:
+
+A → B → C → A
+
+Esse ciclo tem 3 arestas, ou seja, é ímpar.
+
+Aresta entre vértices do mesmo nível **Aresta de irmão**: evidencia um ciclo ímpar e, portanto, o grafo não é bipartido.
+
+### Propriedade fundamental da BFS
+
+Uma propriedade fundamental da busca em largura (BFS) é:
+
+\[
+|nível[v] - nível[w]| \leq 1
+\]
+
+Isso significa que uma aresta nunca pode conectar vértices cujos níveis diferem por 2 ou mais.
+
+#### Por quê?
+
+Imagine que temos uma aresta ligando B ao G:
+
+- B está no nível 1.
+- G está no nível 2.
+
+Isso é permitido.
+
+Mas imagine uma aresta ligando A diretamente a um vértice no nível 3.
+
+Se essa aresta existisse, o vértice deveria ter sido descoberto no nível 1, pois A é a raiz.
+
+Portanto, uma aresta entre vértices de níveis 0 e 3 seria impossível em uma BFS corretamente executada.
+
+
 ## 3. Busca em profundidade (DFS)
 
 ![Estados dos vértices durante uma execução de DFS mostrados nos slides da disciplina.](Slides/dfs-slide-03.png)
@@ -112,50 +180,274 @@ O estado branco/cinza/preto ajuda a raciocinar sobre uma execução: branco sign
 
 **Por que a DFS cobre a componente?** Quando a chamada termina, todos os vizinhos de cada vértice visitado já foram examinados. Se algum vértice da componente ainda não tivesse sido descoberto, haveria um caminho até ele saindo do conjunto visitado; a primeira aresta que sai desse conjunto teria sido examinada e descoberto o próximo vértice, contradição.
 
-## 4. Componentes e conectividade
+### Classificação dos tipos de aresta
 
-Um grafo não direcionado é **conexo** quando há caminho entre todo par de vértices. Uma **componente conexa** é um conjunto maximal de vértices mutuamente alcançáveis. Uma DFS/BFS iniciada em vértice ainda não visitado encontra uma componente; repetir a busca por todos custa $O(V+E)$.
+Durante uma busca em profundidade (DFS) em um grafo direcionado, as arestas podem ser classificadas em quatro tipos:
+
+- **Aresta de árvore:** quando a aresta é utilizada para descobrir um vértice que ainda não foi visitado, fazendo parte da árvore DFS.
+
+- **Aresta de retorno (back edge):** quando a aresta aponta para um vértice ancestral na árvore DFS. **Indica a existência de um ciclo**.
+
+- **Aresta de avanço (forward edge):** quando a aresta aponta para um descendente já descoberto, mas não é a aresta utilizada para descobri-lo.
+
+- **Aresta de cruzamento (cross edge):** quando a aresta conecta dois vértices que não possuem relação de ancestralidade entre si na árvore DFS, ou seja, nenhum é ancestral ou descendente do outro.
+
+- **DFS em grafo direcionado:** possui as quatro classificações: árvore, retorno, avanço e cruzamento.
+
+- **DFS em grafo não direcionado:** possui apenas arestas de árvore e de retorno. Toda aresta que não pertence à árvore DFS é uma aresta de retorno.
+
+**Atenção:** as classificações de avanço e cruzamento são utilizadas na DFS de grafos direcionados, não na BFS.
+
+## 4. Alcançabilidade, conectividade e componentes
+
+### Alcançabilidade
+
+Em um dígrafo, dizemos que **v é alcançável a partir de u** quando existe um caminho dirigido de u até v, seguindo as setas no sentido correto. Se houver A→B, isso permite ir de A para B; não permite concluir que B alcança A. A alcançabilidade em dígrafos, portanto, não é necessariamente simétrica.
+
+Há duas convenções para o caminho de u até ele mesmo. A relação **não reflexiva** exige caminho com pelo menos uma aresta; a relação **reflexiva** considera também o caminho vazio, de comprimento zero, então todo vértice alcança a si próprio. Vou indicar qual convenção está sendo usada quando montarmos uma matriz.
+
+Uma busca BFS ou DFS iniciada em u encontra exatamente os vértices alcançáveis a partir de u: a busca só segue arestas existentes e, ao terminar, já examinou as saídas de todo vértice que conseguiu alcançar. Isso responde uma pergunta de uma origem. Para responder a mesma pergunta de todas as origens, usamos o fecho transitivo.
+
+### Conectividade e componentes
+
+Em um grafo **não direcionado**, conectado significa que há caminho entre qualquer par de vértices. Uma **componente conexa** é um conjunto maximal de vértices que são alcançáveis uns dos outros. “Maximal” quer dizer que não dá para acrescentar outro vértice do grafo sem perder a propriedade de conexão. Um vértice isolado é, sozinho, uma componente.
 
 ![Grafo desconexo com duas componentes e um vértice isolado.](imagens/componentes-conexas.svg)
 
 **Figura 3.** As partes em verde e azul são componentes conexas distintas; G está isolado e forma sua própria componente. Embora D e E apareçam próximos no papel, não há caminho entre eles: posição não cria aresta.
+
+![Exemplo dos slides em que cada contorno pontilhado delimita uma componente conexa maximal.](Slides/componentes-slide-40.png)
+
+**Figura 4. Fonte: slide 40 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** O contorno pontilhado agrupa vértices que estão conectados entre si. Não há caminho entre contornos diferentes. As componentes são maximais: todo vértice que pudesse ser incorporado sem perder a conexão já está dentro do contorno.
 
 Em linguagem simples: dentro de uma componente, você consegue ir de qualquer ponto a qualquer outro seguindo arestas. Um vértice isolado forma sozinho uma componente. Para contar componentes, comece uma busca num vértice ainda não visitado e marque tudo que ela alcança; quando a busca terminar, aumente o contador e reinicie em outro vértice não visitado. Cada reinício corresponde a uma componente diferente.
 
 | Reinício | Vértices alcançados | Componente encontrada |
 |---|---|---|
 | 1 | A, B, C, D | {A,B,C,D} |
-| 2 | D, E | {D,E} |
-| 3 | F | {F} — vértice isolado |
+| 2 | E, F | {E,F} |
+| 3 | G | {G} — vértice isolado |
 
 Este é um exemplo de procedimento, não um grafo do slide: ao terminar, há três componentes. O custo total continua $O(V+E)$ porque cada vértice e aresta é examinado um número limitado de vezes.
 
-Em dígrafos, **fortemente conexo** significa que para todo u,v há caminho direcionado u→v e v→u. **Fracamente conexo** significa conexo ao ignorar direções. O algoritmo de Kosaraju, anunciado no material 09, encontra componentes fortemente conexas:
+Em um **dígrafo**, há duas noções importantes:
 
-1. Faça DFS no grafo original e registre vértices por tempo de término.
-2. Inverta todos os arcos, construindo $G^T$.
-3. Processe $G^T$ na ordem decrescente de término; cada nova DFS identifica uma componente forte.
+- **Fortemente conexo:** para cada par u,v, existe caminho dirigido de u a v e também de v a u.
+- **Fracamente conexo:** se ignorarmos as setas e tratarmos cada arco como uma aresta sem direção, o grafo resultante é conexo.
 
-Tempo $O(V+E)$, memória $O(V+E)$. A ordem de término conduz a busca entre componentes na ordem que impede que uma DFS misture componentes distintas. Kosaraju requer grafo transposto; Tarjan é alternativa de uma passagem (complemento, não inferido como aula).
+Uma **componente fortemente conexa** (CFC) é um conjunto maximal em que cada vértice alcança todos os outros seguindo as setas. Dentro de uma CFC há ida e volta entre todos os pares; entre CFCs pode haver arcos em apenas um sentido.
 
-## 5. Vértices e arestas de corte
+### Grafo transposto (ou reverso)
 
-Em grafo conexo, um **vértice de articulação** (separador) é um vértice cuja remoção aumenta o número de componentes. Uma **ponte** é uma aresta cuja remoção desconecta os extremos. Em rede, indicam ponto único de falha. DFS com tempos de descoberta e valores `low` permite encontrá-los em $O(V+E)$; detalhes de raiz DFS e back edges são sutis, portanto devem ser validados junto ao tratamento da aula 09.
+O **transposto** de um dígrafo G, também chamado **grafo reverso**, mantém os mesmos vértices e inverte todos os arcos. Para cada arco u→v em G, existe v→u em $G^T$. Não se mudam os vértices nem se “espelha” o desenho: apenas se inverte a direção de cada aresta.
 
-Exemplo simples: no caminho A–B–C, B é articulação e as duas arestas são pontes. No triângulo A–B–C–A, nenhuma aresta é ponte: removendo qualquer uma, os extremos continuam conectados pelo outro lado. A remoção de vértice sempre remove também suas arestas incidentes; não se deve confundir as duas operações.
+Se A é a matriz de adjacência de G, a matriz do transposto é $A^T$, isto é, trocamos linhas por colunas. Em listas de adjacência, o que era sucessor de u passa a ser predecessor de u (e vice-versa).
 
-**Separador** é outro nome para vértice de articulação neste contexto: o vértice separa partes do grafo quando retirado. A ponte é a versão para uma aresta. Verifique sempre quantos componentes havia antes e depois da remoção; uma aresta que não é ponte pode ainda ser importante para o custo ou capacidade da rede, mas não é indispensável para a conectividade.
+### Fecho transitivo
 
-**Ideia do teste DFS (complemento):** `disc[v]` registra o instante em que v foi descoberto e `low[v]` o menor instante alcançável pela subárvore DFS de v usando arestas da árvore mais, no máximo, uma aresta de retorno. Para filho w de v, se `low[w] >= disc[v]`, não há caminho por trás de w para um ancestral estrito de v; v separa essa subárvore. Para a raiz da DFS, a condição especial é ter ao menos dois filhos na árvore. Aresta de árvore v–w é ponte se `low[w] > disc[v]`. Essas desigualdades são diferentes: igualdade ainda dá rota de retorno até o próprio v.
+O **fecho transitivo** registra alcançabilidade entre todos os pares. Crie uma matriz $T$ de tamanho $|V|\times|V|$: $T[i][j]=1$ quando j é alcançável a partir de i; caso contrário, vale 0. A matriz começa como a matriz de adjacência e recebe 1 para cada par ligado por um caminho de dois ou mais arcos.
+
+![O fecho transitivo inclui a relação A→C porque há o caminho A→B→C, apesar de não existir esse arco em G.](imagens/fecho-transitivo.svg)
+
+No segundo painel, a seta tracejada é uma **relação inferida pela existência de caminho**, não uma nova aresta que necessariamente será adicionada à rede original. O vértice D fica fora porque não há caminho dirigido de A até D.
+
+Considere o dígrafo A→B e B→C, com D isolado. A matriz de adjacência descreve apenas arcos diretos:
+
+| Adjacência | A | B | C | D |
+|---|---:|---:|---:|---:|
+| **A** | 0 | 1 | 0 | 0 |
+| **B** | 0 | 0 | 1 | 0 |
+| **C** | 0 | 0 | 0 | 0 |
+| **D** | 0 | 0 | 0 | 0 |
+
+Mas C é alcançável a partir de A pelo caminho A→B→C, embora não exista arco direto A→C. O fecho transitivo **não reflexivo** fica:
+
+| Alcançabilidade por caminho com pelo menos 1 arco | A | B | C | D |
+|---|---:|---:|---:|---:|
+| **A** | 0 | 1 | 1 | 0 |
+| **B** | 0 | 0 | 1 | 0 |
+| **C** | 0 | 0 | 0 | 0 |
+| **D** | 0 | 0 | 0 | 0 |
+
+Alguns livros usam “fecho transitivo” para a versão **reflexiva-transitiva**, que também marca a diagonal com 1 por causa do caminho vazio. Nesse caso, basta acrescentar 1 em A→A, B→B, C→C e D→D. A diagonal do fecho não reflexivo só vale 1 se houver ciclo que volte ao próprio vértice.
+
+#### Algoritmo de Warshall
+
+Warshall calcula esse fecho sem executar uma busca separada a partir de cada vértice. Considere os vértices como possíveis intermediários em ordem. Ao permitir o vértice k, i alcança j se já alcançava j, ou se alcança k e k alcança j:
+
+$$
+T[i][j]\leftarrow T[i][j]\lor(T[i][k]\land T[k][j]).
+$$
+
+```text
+T = matriz de adjacência
+para cada k:
+    para cada i:
+        para cada j:
+            T[i][j] = T[i][j] OU (T[i][k] E T[k][j])
+```
+
+Para o exemplo, ao permitir B como intermediário, já sabemos que A alcança B e B alcança C; por isso marcamos A→C. A diagonal é inicializada com 1 apenas se quisermos o fecho reflexivo-transitivo. Tempo $O(V^3)$ e espaço $O(V^2)$; para um único vértice de origem, uma BFS/DFS é mais econômica.
+
+### Algoritmo de Kosaraju para componentes fortemente conexas
+
+Kosaraju encontra todas as CFCs em duas buscas em profundidade e uma inversão dos arcos. A aula 09 apresenta o exemplo por meio de tempos de descoberta/finalização e do grafo $G^R$.
+
+![Quadro do exemplo de Kosaraju nos slides, com tempos da primeira DFS e o grafo reverso $G^R$.](Slides/kosaraju-slide-61.png)
+
+**Figura 5. Fonte: slide 61 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** As setas do desenho são as do grafo reverso, e os tempos vêm da primeira DFS. Os contornos destacam grupos identificados como componentes; a sequência de finalização determina por onde começar a segunda busca.
+
+1. Faça uma DFS completa em G e anote cada vértice quando sua chamada termina. Se G tiver partes desconexas, reinicie em cada vértice ainda branco.
+2. Construa $G^T$ invertendo cada arco.
+3. Ordene os vértices do maior para o menor tempo de término da primeira DFS.
+4. Percorra essa ordem. Sempre que encontrar vértice ainda não visitado, faça uma DFS em $G^T$. Todos os vértices alcançados nessa busca formam uma CFC.
+
+#### Execução completa em um exemplo pequeno
+
+Use os arcos A→B, B→C, C→A, C→D, D→E, E→D e E→F. As listas de vizinhos são percorridas em ordem alfabética.
+
+**Primeira DFS em G:** começando em A, a busca aprofunda A→B→C→D→E→F. F não tem saída nova, então as chamadas terminam na ordem F, E, D, C, B, A. A segunda passagem usa a ordem inversa desse término: A, B, C, D, E, F.
+
+Agora inverta os arcos: B→A, C→B, A→C, D→C, E→D, D→E e F→E.
+
+| Raiz da segunda DFS em $G^T$ | Vértices alcançados ainda não classificados | CFC encontrada | Por que a busca para ali? |
+|---|---|---|---|
+| A | A, C, B | {A,B,C} | D→C entra em C, mas C já foi visitado; não há arco de volta da CFC para D |
+| B, depois C | nenhum novo | — | já pertencem a {A,B,C} |
+| D | D, E | {D,E} | D e E alcançam um ao outro no transposto |
+| E | nenhum novo | — | já pertence a {D,E} |
+| F | F | {F} | seu único arco F→E leva a uma CFC já identificada |
+
+Assim, as CFCs são {A,B,C}, {D,E} e {F}. Em G, C alcança D, mas D não alcança C; por isso as duas primeiras CFCs são distintas. Um vértice isolado ou sem ciclo próprio também forma uma CFC de um único vértice.
+
+**Por que funciona, intuitivamente?** A primeira DFS dá prioridade de término às componentes que estão “antes” das outras no grafo condensado (o DAG que contrai cada CFC em um vértice). Ao inverter as setas, a componente escolhida primeiro não consegue escapar para uma componente ainda não identificada. Assim, a busca no transposto coleta exatamente uma CFC por vez.
+
+O tempo total é $O(V+E)$: cada passagem examina vértices e arcos em tempo linear, e construir $G^T$ também percorre cada arco uma vez. O espaço é $O(V+E)$ para o transposto, marcações e ordem de término. Kosaraju é simples de entender, mas precisa manter ou construir o grafo reverso; Tarjan é uma alternativa de uma passagem (complemento, não identificado como aula).
+
+## 5. Separabilidade: cortes, articulações e pontes
+
+### Cortes: a ideia geral
+
+Um **corte** é um conjunto de elementos cuja remoção separa o grafo. Os elementos removidos podem ser arestas ou vértices; dizer qual tipo é importante.
+
+Em um grafo conexo, um **corte de arestas** é um conjunto $F\subseteq E$ cuja remoção deixa o grafo desconexo. O tamanho do corte é $|F|$. Uma única aresta que, removida, desconecta o grafo é uma **ponte**.
+
+![Exemplo dos slides de um corte de arestas: remover as duas arestas destacadas isola o vértice c.](Slides/corte-arestas-slide-70.png)
+
+**Figura 6. Fonte: slide 70 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** As duas arestas verdes formam um corte: sem elas, c fica separado dos outros vértices. O conjunto precisa ser removido como um todo; nenhuma das duas, sozinha, precisa ser ponte.
+
+Uma forma comum de especificar um corte é escolher um conjunto de vértices $S$ e separar S de $V\setminus S$. A **fronteira de arestas** é
+
+$$
+\delta(S)=\{\{u,v\}\in E: u\in S, v\notin S\}.
+$$
+
+São exatamente as arestas que cruzam a linha divisória. Removê-las impede qualquer caminho entre S e o restante. O conjunto S não pode ser vazio nem conter todos os vértices se queremos uma partição não trivial.
+
+![Nos slides, a fronteira de S é construída escolhendo todas as arestas com uma ponta dentro e outra fora.](Slides/corte-fronteira-slide-75.png)
+
+**Figura 7. Fonte: slide 75 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** Esse corte é definido por uma partição dos vértices; a fronteira contém as arestas que atravessam a partição. É uma maneira sistemática de formar um corte de arestas.
+
+No exemplo do slide, $S=\{a,c,e\}$. As arestas que cruzam para fora são $\delta(S)=\{\{a,b\},\{a,f\},\{e,b\},\{e,f\}\}$. Uma aresta como a–c fica fora da fronteira porque as duas extremidades pertencem a S.
+
+Um **corte de vértices** é um conjunto $S\subseteq V$ cuja remoção (junto com as arestas incidentes) desconecta o grafo ou o torna trivial, conforme a convenção do material. Uma articulação é um corte de vértices de tamanho 1 que aumenta o número de componentes.
+
+![Corte de vértices {a,e} mostrado nos slides: a remoção separa o conjunto restante.](Slides/corte-vertices-slide-65.png)
+
+**Figura 8. Fonte: slide 65 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** O corte contém dois vértices, a e e. Remover esses vértices e todas as arestas incidentes separa o grafo em partes. Portanto, é um corte de vértices, mas nenhum dos dois precisa ser uma articulação sozinho.
+
+### Conectividade por vértices e por arestas
+
+A **conectividade por vértices** $\kappa(G)$ é o menor tamanho de um corte de vértices; a **conectividade por arestas** $\lambda(G)$ é o menor tamanho de um corte de arestas. A **conectividade mínima** $\delta(G)$ é o menor grau de qualquer vértice. Para grafo conexo não trivial, vale
+
+$$
+\kappa(G)\leq\lambda(G)\leq\delta(G).
+$$
+
+Em palavras: $\kappa$ mede quantos vértices é preciso remover para separar a rede; $\lambda$ mede quantas arestas; $\delta$ é o menor número de conexões que um vértice tem. Um vértice de grau mínimo pode ser isolado removendo todas as suas arestas incidentes, o que explica $\lambda\leq\delta$. A relação não diz que os três valores sempre são iguais.
+
+![Resumo de conectividade por vértices κ, por arestas λ e grau mínimo δ nos slides.](Slides/conectividade-kappa-lambda-slide-80.png)
+
+**Figura 9. Fonte: slide 80 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** O slide compara os dois grafos: os números de cortes mínimos podem ser diferentes mesmo quando os desenhos têm estrutura parecida.
+
+### Articulações e pontes
+
+Em um grafo conexo, um vértice $v$ é **articulação** (ou vértice de corte) se removê-lo aumenta o número de componentes conexas. Ele é um ponto único de falha: todas as rotas entre certas partes passam por v.
+
+![Exemplo da aula: remover o vértice c separa o grafo em duas componentes.](Slides/articulacao-slide-84.png)
+
+**Figura 10. Fonte: slide 84 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** A figura mostra o que testar: apague c e todas as arestas que tocam c. O lado esquerdo e o direito deixam de ter caminho entre si; logo c é articulação.
+
+Uma aresta $e$ é **ponte** (ou aresta de corte) se removê-la aumenta o número de componentes. Pense em ruas: se uma única rua liga um bairro ao restante, ela é ponte; uma rota alternativa significa que aquela rua não é ponte.
+
+![Exemplo da aula: a aresta b–e é uma ponte.](Slides/ponte-slide-87.png)
+
+**Figura 11. Fonte: slide 87 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** Ao remover b–e, e fica isolado, então a aresta é ponte.
+
+![A aresta a–c não é ponte porque a remoção preserva um caminho entre os vértices.](Slides/nao-ponte-slide-89.png)
+
+**Figura 12. Fonte: slide 89 do mesmo PDF.** A–C é uma aresta do ciclo a–b–c–a. Se a–c for retirada, ainda existe o caminho alternativo a–b–c; logo, sua remoção não desconecta o grafo e ela não é ponte.
+
+Uma articulação é um corte de **vértices** de tamanho um; uma ponte é um corte de **arestas** de tamanho um. Um conjunto de corte pode ter vários vértices ou arestas, então “corte” é uma noção mais geral. A notação $\delta(S)$ representa a fronteira de arestas de um conjunto S; $\delta(G)$ representa o grau mínimo do grafo. O argumento deixa claro qual significado está em uso.
+
+![Grafo com ciclo ABC e uma folha D ligada por C, útil para diferenciar articulação de ponte.](imagens/articulacao-ponte-comparacao.svg)
+
+Neste exemplo, podemos conferir cada remoção sem decorar a definição:
+
+| O que removemos? | Componentes depois da remoção | Conclusão |
+|---|---|---|
+| Vértice C e suas arestas | {A,B} e {D} | C é articulação |
+| Aresta C–D | {A,B,C} e {D} | C–D é ponte |
+| Aresta A–B | {A,B,C,D} continua em uma componente: A–C–B e C–D | Não é ponte; há rota alternativa pelo ciclo |
+
+Na última linha, depois de retirar A–B, ainda existe o caminho A–C–B; de C até D segue C–D. Uma aresta do ciclo não é ponte porque o outro lado do ciclo mantém a conexão.
+
+### Encontrar articulações e pontes com DFS
+
+Uma DFS permite decidir se a subárvore de um filho tem como voltar a um ancestral sem passar pelo vértice pai. Para cada vértice v, guarde:
+
+- `disc[v]`: instante em que a DFS descobriu v;
+- `low[v]`: menor instante de descoberta alcançável a partir da subárvore de v usando arestas da árvore DFS e, no máximo, uma aresta de retorno.
+
+Para uma aresta de árvore v–w, em que w é filho de v:
+
+- Se `low[w] >= disc[v]`, a subárvore de w não tem rota para um ancestral **estritamente acima** de v. Se v não é a raiz da DFS, v é articulação.
+- Se `low[w] > disc[v]`, nem sequer há rota de retorno a v; a aresta v–w é ponte.
+
+A diferença entre `>=` e `>` importa: se `low[w] == disc[v]`, a subárvore consegue voltar a v, então a aresta v–w não é ponte; porém, ao remover v, essa rota também desaparece, então v pode continuar sendo articulação.
+
+A raiz da árvore DFS é caso especial: ela é articulação somente se tiver pelo menos dois filhos na árvore DFS. Se tiver um filho, remover a raiz deixa a única subárvore em uma componente só. Aplicando a DFS a todas as componentes, o tempo é $O(V+E)$.
+
+```text
+DFS(v):
+    disc[v] = low[v] = relógio++
+    filhos = 0
+    para cada vizinho w de v:
+        se w não foi descoberto:
+            pai[w] = v; filhos++
+            DFS(w)
+            low[v] = min(low[v], low[w])
+            se pai[v] existe e low[w] >= disc[v]: v é articulação
+            se low[w] > disc[v]: a aresta (v,w) é ponte
+        senão se w != pai[v]:
+            low[v] = min(low[v], disc[w])
+    se v é raiz e filhos > 1: v é articulação
+```
+
+O pseudocódigo considera grafo simples. Em multigrafos, é preciso ignorar apenas a aresta exata que levou ao pai, não todas as arestas paralelas entre v e pai[v].
+
 
 ## 6. Escolha do algoritmo
 
 | Necessidade | Método | Observação |
 |---|---|---|
-| Alcançabilidade | BFS ou DFS | Ambos $O(V+E)$ com listas |
+| Alcançabilidade a partir de uma origem | BFS ou DFS | Ambos $O(V+E)$ com listas; seguem arcos no sentido indicado |
 | Menos arestas em grafo não ponderado | BFS | Não usar DFS como garantia de menor caminho |
 | Componentes conexas | BFS/DFS por componente | Grafo não direcionado |
-| Componentes fortemente conexas | Kosaraju | Dígrafo; duas passagens DFS |
+| Alcançabilidade entre todos os pares | Fecho de Warshall | $O(V^3)$ tempo e $O(V^2)$ memória |
+| Componentes fortemente conexas | Kosaraju | Dígrafo; duas passagens DFS e grafo transposto |
+| Articulações e pontes | DFS com `disc` e `low` | $O(V+E)$ em listas de adjacência |
+| Robustez por vértices/arestas | $\kappa(G)$ / $\lambda(G)$ | Tamanho do menor corte de cada tipo |
 
 Busca em grafo **ponderado** não minimiza soma dos pesos por usar BFS. Para isso, escolha algoritmo de caminhos mínimos de acordo com os pesos (caderno 04).
 
@@ -172,6 +464,10 @@ Exemplo da figura: partindo de s, uma reconstrução de t é s–a–c–t ou s�
 3. Um dígrafo é fracamente conexo; isso garante que exista caminho dirigido entre todo par? **Resposta:** não. Desconsiderar direção só garante conexão no grafo subjacente.
 4. A sequência A–B–C–A–B do exemplo é trilha? **Resposta:** não: a aresta AB é usada duas vezes. É um passeio, pois cada passo ainda segue uma aresta.
 5. Ao executar BFS, o que significa `dist[v]=3`? **Resposta:** foi encontrado um caminho de três arestas da origem até v, e nenhum com menos arestas existe.
+6. No dígrafo A→B, B→C, C→A, C→D, qual é o transposto? **Resposta:** B→A, C→B, A→C e D→C; cada arco troca origem e destino.
+7. No exemplo de Kosaraju, quais CFCs são encontradas? **Resposta:** {A,B,C}, {D,E} e {F}. C alcança D, mas não há caminho de retorno de D a C.
+8. Se há arcos A→B e B→C, mas não A→C, A alcança C? **Resposta:** sim, pelo caminho de comprimento 2; por isso o fecho marca T[A][C]=1.
+9. No caminho A–B–C, quais são a articulação e as pontes? **Resposta:** B é articulação; AB e BC são pontes. No triângulo A–B–C–A não há pontes, pois cada aresta tem rota alternativa.
 
 ## Referências
 

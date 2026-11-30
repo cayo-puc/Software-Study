@@ -9,7 +9,7 @@
 3. [Percursos especiais e árvores](03-percursos-especiais-e-arvores.md) — Hamilton, Euler, Fleury, árvores e ordenação topológica.
 4. [Árvores geradoras mínimas e caminhos mínimos](04-otimizacao-de-caminhos-e-arvores.md) — Prim, Kruskal, Dijkstra, Bellman–Ford e Floyd–Warshall.
 5. [Fluxo máximo](05-fluxo-maximo.md) — Ford–Fulkerson, Edmonds–Karp e Dinic.
-6. [Planaridade](Planaridade/PlanaridadeEmGrafos.md) — faces, Euler, dualidade e quatro cores. Apostila preexistente preservada.
+6. [Planaridade](07-planaridade-em-grafos.md) — faces, Euler, dualidade e quatro cores. Apostila preexistente preservada.
 7. [Coloração de vértices](06-coloracao-de-vertices.md) — algoritmo guloso e Welsh–Powell.
 
 ## Materiais de aula encontrados
@@ -36,9 +36,9 @@ Os números 11 e 18–20 não aparecem no conjunto encontrado. Isso registra ape
 
 ## Proveniência e limites
 
-- **Conteúdo de aula confirmado pelo acervo:** assunto declarado nos títulos dos PDFs listados. A sequência nominal foi mantida, com materiais sem número encaixados pelo tema.
+- **Conteúdo de aula confirmado pelo acervo:** títulos dos PDFs e páginas inspecionadas dos slides 09, 12, 13 e 21. A sequência nominal foi mantida, com materiais sem número encaixados pelo tema.
 - **Complementação didática:** definições formais, explicações, pseudocódigo, exemplos novos, demonstrações curtas e complexidades incluídas nos cadernos. Não são transcrições dos slides.
-- **Recursos visuais:** a apostila de planaridade preserva imagens dos slides 31, 32 e 36 em [`Planaridade/assets/planaridade/`](Planaridade/assets/planaridade/). Renderizações identificadas dos slides foram incluídas para DFS (página 3), Dijkstra (página 30), Prim (página 30) e Kruskal (página 50), sempre com origem indicada junto à imagem no caderno. Os demais PDFs permanecem disponíveis como fonte original.
+- **Recursos visuais:** a apostila de planaridade preserva imagens dos slides 31, 32 e 36 em [`imagens/`](imagens/). Renderizações identificadas também foram incluídas para DFS (slide 07, página 3), conectividade/Kosaraju/cortes (slide 09, páginas 40, 61, 65, 70, 75, 80, 84, 87 e 89), Dijkstra (slide 13, página 30), Prim (slide 12, página 30) e Kruskal (slide 12, página 50). Cada imagem tem sua origem identificada no caderno.
 - **Diagramas didáticos:** arquivos SVG em [`imagens/`](imagens/) ajudam a explicar fundamentos, matrizes, grafos bipartidos, percursos, componentes, fluxo e coloração. Cada diagrama acompanha o exemplo descrito e não é atribuído ao professor.
 - **Anotações pessoais:** conceitos legíveis nas fotos do caderno foram transcritos e desenvolvidos nos cadernos de fundamentos, caminhos/buscas e percursos/árvores; as imagens manuscritas serviram como fonte do aluno, não como conteúdo dos slides.
 - **Referências adicionais:** livros clássicos indicados no caderno de referências. Para exemplos e detalhes efetivamente cobrados em aula, consultar sempre o PDF correspondente.

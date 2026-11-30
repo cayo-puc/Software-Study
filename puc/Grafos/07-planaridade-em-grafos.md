@@ -1,6 +1,6 @@
 # Planaridade em Grafos
 
-> Apostila de estudo baseada nos 37 slides da aula **21 - Planaridade em Grafos** (Prof. Luiz Henrique). Os diagramas vetoriais recriam as ideias dos slides para deixar vértices, arestas e regiões legíveis. As imagens dos slides sobre coloração, dualidade e o exercício do mapa do Brasil foram preservadas em `assets/planaridade/`.
+> Apostila de estudo baseada nos 37 slides da aula **21 - Planaridade em Grafos** (Prof. Luiz Henrique). Os diagramas vetoriais recriam as ideias dos slides para deixar vértices, arestas e regiões legíveis. As imagens dos slides sobre coloração, dualidade e o exercício do mapa do Brasil foram preservadas em `imagens/`.
 
 ## Sumário
 
@@ -45,7 +45,7 @@ Para modelar:
 
 O grafo é **bipartido completo** (K_{3,3}): os vértices se dividem em dois grupos de três (casas e serviços), e cada vértice de um grupo liga-se a todos os do outro grupo. Há (3\cdot3=9) ligações.
 
-![Diagrama de K3,3 com os dois grupos de vértices](assets/planaridade/k33.svg)
+![Diagrama de K3,3 com os dois grupos de vértices](imagens/k33.svg)
 
 O desenho acima deixa claras as nove ligações, mas elas se cruzam. O ponto essencial é que não existe outra disposição no plano que elimine todos os cruzamentos mantendo as nove ligações: (K_{3,3}) é não planar. Logo, as três casas não conseguem ser ligadas aos três serviços em uma única superfície plana sem cruzamentos.
 
@@ -62,7 +62,7 @@ O desenho acima deixa claras as nove ligações, mas elas se cruzam. O ponto ess
 
 Não se exige que as arestas sejam retas. Elas podem ser curvas, desde que não se cruzem fora dos vértices.
 
-![O mesmo K4 em dois desenhos: o da esquerda cruza arestas; o da direita é plano](assets/planaridade/k4-duas-representacoes.svg)
+![O mesmo K4 em dois desenhos: o da esquerda cruza arestas; o da direita é plano](imagens/k4-duas-representacoes.svg)
 
 Ambos os desenhos representam (K_4), pois têm os mesmos quatro vértices e as mesmas seis arestas. O desenho da esquerda tem cruzamentos, mas o da direita prova que (K_4) é planar.
 
@@ -72,7 +72,7 @@ Ambos os desenhos representam (K_4), pois têm os mesmos quatro vértices e as m
 
 Os slides ilustram ciclos (C_3,C_4), caminhos (P_2,P_3), (K_{2,3}), uma roda (W_5) e uma árvore (T). Todos admitem desenhos sem cruzamentos. Caminhos e árvores, em particular, podem ser desenhados sem ciclos; não cercam regiões internas.
 
-![K4 redesenhado sem cruzamentos](assets/planaridade/k4-duas-representacoes.svg)
+![K4 redesenhado sem cruzamentos](imagens/k4-duas-representacoes.svg)
 
 Um exemplo concreto é (K_4), o grafo completo de quatro vértices. Cada vértice está ligado aos outros três; apesar de seis arestas, ele pode ser desenhado como um triângulo com um vértice no interior ligado aos três vértices do contorno.
 
@@ -82,9 +82,9 @@ Um exemplo concreto é (K_4), o grafo completo de quatro vértices. Cada vértic
 
 Os exemplos centrais dos slides são (K_5) e (K_{3,3}). O fato de todos os desenhos usuais apresentarem cruzamentos é uma pista; a prova pode ser feita por contagem, como veremos na seção de Kuratowski.
 
-![Um desenho de K5 com todas as dez arestas](assets/planaridade/k5.svg)
+![Um desenho de K5 com todas as dez arestas](imagens/k5.svg)
 
-![Um desenho de K3,3 com as nove ligações entre os dois grupos](assets/planaridade/k33.svg)
+![Um desenho de K3,3 com as nove ligações entre os dois grupos](imagens/k33.svg)
 
 **Atenção:** não confunda “este desenho tem cruzamento” com “o grafo é não planar”. A segunda afirmação exige descartar *todas* as representações possíveis.
 
@@ -124,7 +124,7 @@ Os slides destacam três usos:
 
 **Definição:** uma representação planar divide o plano em regiões chamadas **faces**. Uma delas é ilimitada e recebe os nomes **face infinita** ou **face externa**; as demais são internas.
 
-![Exemplo com três faces e respectivos graus indicados](assets/planaridade/faces-graus.svg)
+![Exemplo com três faces e respectivos graus indicados](imagens/faces-graus.svg)
 
 Na figura, as duas regiões coloridas no alto são internas. A região verde é externa: ela se estende indefinidamente para fora do desenho. O contorno não precisa ser um ciclo simples; pode percorrer uma aresta duas vezes quando essa aresta é uma ponte.
 
@@ -212,7 +212,7 @@ m=n+f-2=7+9-2=14.
 
 **Colorir faces** é atribuir uma cor a cada região de modo que faces adjacentes tenham cores diferentes. Adjacentes são faces que compartilham um trecho de fronteira; encontrar-se somente num vértice não as torna adjacentes nessa definição usual de mapas.
 
-![Coloração de quatro regiões e seu grafo de adjacências dual](assets/planaridade/coloracao-dual.svg)
+![Coloração de quatro regiões e seu grafo de adjacências dual](imagens/coloracao-dual.svg)
 
 À esquerda, cada região do mapa recebe cor. À direita, cada região vira um vértice, e uma aresta indica que as duas regiões compartilham fronteira: assim, colorir regiões se converte em colorir vértices do grafo dual.
 
@@ -227,7 +227,7 @@ O problema do mapa brasileiro no slide mostra a motivação original: estados s�
 
 **Definição:** dado um desenho planar de (G), o grafo dual (G^*) tem um vértice para cada face de (G). Para cada aresta original que separa duas faces, adiciona-se uma aresta entre os vértices duais correspondentes.
 
-![Ilustração dos slides de dualidade geométrica](assets/planaridade/slide-32.png)
+![Ilustração dos slides de dualidade geométrica](imagens/slide-32.png)
 
 Construção passo a passo:
 
@@ -240,7 +240,7 @@ O esquema da seção anterior mostra um mapa à esquerda e suas adjacências à 
 
 ### Exercício dos slides: dual do mapa do Brasil
 
-![Mapa do Brasil dividido em estados, apresentado no slide do exercício](assets/planaridade/slide-36.png)
+![Mapa do Brasil dividido em estados, apresentado no slide do exercício](imagens/slide-36.png)
 
 O procedimento é: criar um vértice para cada unidade federativa (incluindo o Distrito Federal), depois unir dois vértices exatamente quando os estados compartilham uma fronteira de comprimento positivo. A imagem do slide fornece o mapa base; não se liga estados que só se encontram num ponto.
 
@@ -305,7 +305,7 @@ Uma confirmação numérica: se fosse planar, por ser bipartido simples teríamo
 
 **Passo 2: mínimo de remoções.** Zero remoções não basta, pois (K_{3,3}) é não planar. Uma remoção basta: retirar ((1,2)) produz (K_{3,3}-(1,2)), que admite o desenho abaixo. Portanto o mínimo é **uma aresta**.
 
-![Representação sem cruzamentos de K3,3 após remover a aresta (1,2)](assets/planaridade/k33-menos-aresta.svg)
+![Representação sem cruzamentos de K3,3 após remover a aresta (1,2)](imagens/k33-menos-aresta.svg)
 
 No desenho, o ciclo externo percorre (1,3,5,2,6,4,1). As duas arestas que faltam para completar o (K_{3,3}-(1,2)) são ((5,4)) e ((6,3)); uma fica desenhada no interior e a outra contorna o exterior. Elas não se cruzam.
 
@@ -325,7 +325,7 @@ f=m-n+2=8-6+2=4.
 
 Na dualidade, um vértice do grafo corresponde a uma região do mapa, e duas regiões compartilham fronteira quando os vértices correspondentes são adjacentes. Use uma representação planar de (K_4): triângulo externo (a,b,c), vértice (d) no interior, e arestas (ab,bc,ca,ad,bd,cd). As quatro faces desse desenho podem ser tratadas como as quatro regiões do mapa dual; o dual de (K_4) também é (K_4). Assim, cada par das quatro regiões é vizinho.
 
-![K4 em representação planar, útil como base para o mapa](assets/planaridade/k4-duas-representacoes.svg)
+![K4 em representação planar, útil como base para o mapa](imagens/k4-duas-representacoes.svg)
 
 Ao passar do grafo para o mapa, use as faces como regiões e marque em cada região o vértice correspondente do dual. O desenho à direita do SVG fornece uma forma plana do (K_4); para visualizar o mapa com quatro países, pense nas quatro faces (incluindo a externa) como os países.
 

@@ -43,7 +43,7 @@ Exemplo no caminho A–B–C–D: graus B=C=2, A=D=1. Com ordem B,C,A,D, cor 1 e
 - Para grafo planar, o teorema das quatro cores garante $\chi(G)\le4$; isso é resultado mais forte e específico.
 - Minimizar a coloração é NP-difícil em geral, razão para heurísticas práticas.
 
-Na coloração de mapas, estados/regiões tornam-se vértices e fronteiras compartilhadas tornam-se arestas do grafo dual. A apostila de [planaridade](Planaridade/PlanaridadeEmGrafos.md) aborda essa relação e imagens correspondentes.
+Na coloração de mapas, estados/regiões tornam-se vértices e fronteiras compartilhadas tornam-se arestas do grafo dual. A apostila de [planaridade](07-planaridade-em-grafos.md) aborda essa relação e imagens correspondentes.
 
 ## 5. Exercícios
 
