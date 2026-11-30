@@ -124,15 +124,56 @@ Quando B passa a ser permitido como intermediário, compare o custo atual A→C 
 
 Essa matriz final informa distâncias de todos os pares, não apenas de uma origem. A melhora também registra o intermediário B, permitindo recuperar A→B→C.
 
-## 5. Árvore geradora mínima (AGM)
+
+## 5. Árvore Geradora Mínima (AGM)
 
 ![Grafo ponderado e uma árvore geradora mínima destacada em verde.](imagens/ag-mst.svg)
 
-**Figura 2.** A árvore verde conecta todos os cinco vértices sem ciclo. Seu custo é 1+2+3+2=8. As conexões cinzas continuam disponíveis no grafo original, mas não fazem parte da árvore selecionada. Uma AGM minimiza a soma global, não necessariamente cada rota individual.
+**Figura 2.** A árvore destacada em verde conecta todos os cinco vértices sem formar ciclos. A soma dos pesos de suas arestas é 1 + 2 + 3 + 2 = 8. As arestas cinzas pertencem ao grafo original, mas não foram selecionadas para a árvore geradora mínima.
 
-Em grafo não direcionado, conexo e ponderado, uma AGM é árvore que cobre todos os vértices e minimiza a soma dos pesos. Não é caminho mínimo entre todos os pares: otimiza o custo total da rede de conexão. Se o grafo for desconexo, obtém-se floresta geradora mínima.
+### O que é uma Árvore Geradora Mínima?
 
-Se todos os pesos forem distintos, a AGM é única. Com pesos repetidos, pode haver várias árvores ótimas. Uma AGM em n vértices tem exatamente n−1 arestas; se a seleção de n−1 arestas formar ciclo, então alguma componente ficará desconectada, portanto não é árvore geradora.
+Uma **Árvore Geradora Mínima (AGM)** é uma estrutura que conecta todos os vértices de um grafo com o menor custo total possível, sem formar ciclos.
+
+Para existir uma AGM, o grafo deve ser:
+- **Não direcionado:** as arestas não possuem sentido definido.
+- **Conexo:** existe um caminho entre quaisquer dois vértices.
+- **Ponderado:** as arestas possuem pesos ou custos.
+
+Em outras palavras, queremos conectar todos os vértices gastando o mínimo possível, sem adicionar conexões desnecessárias que formem ciclos.
+
+### AGM não é caminho mínimo!
+
+É importante não confundir esses dois conceitos:
+
+- **Árvore Geradora Mínima:** minimiza a soma dos pesos de todas as arestas selecionadas para conectar o grafo inteiro.
+- **Caminho Mínimo:** encontra o caminho de menor custo **entre dois vértices específicos**.
+
+Portanto, uma AGM não garante que a rota entre dois vértices seja a mais curta possível. Ela busca minimizar o custo total da rede de conexões.
+
+### Propriedades importantes
+
+1. **Quantidade de arestas:** uma AGM com `n` vértices possui exatamente `n - 1` arestas.
+
+2. **Ausência de ciclos:** uma AGM nunca possui ciclos, pois é uma árvore.
+
+3. **Conexidade:** todos os vértices precisam estar conectados.
+
+4. **Unicidade:** se todos os pesos das arestas forem distintos, a AGM será única. Se houver pesos repetidos, pode existir mais de uma AGM com o mesmo custo mínimo.
+
+5. **Grafo desconexo:** se o grafo original não for conexo, não existe uma única árvore que conecte todos os vértices. Nesse caso, obtemos uma **floresta geradora mínima**, formada por uma AGM para cada componente conexa.
+
+### Atenção para as provas!
+
+Se temos um grafo com `n` vértices e selecionamos exatamente `n - 1` arestas, isso não garante, por si só, que encontramos uma AGM.
+
+As arestas também precisam:
+- Conectar todos os vértices.
+- Não formar nenhum ciclo.
+- Produzir o menor custo total possível.
+
+Uma seleção com `n - 1` arestas que contém um ciclo não consegue conectar todos os vértices, portanto não forma uma árvore geradora.
+
 
 ### Kruskal
 
