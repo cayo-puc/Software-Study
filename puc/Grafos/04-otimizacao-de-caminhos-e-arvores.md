@@ -136,6 +136,8 @@ Se todos os pesos forem distintos, a AGM é única. Com pesos repetidos, pode ha
 
 ### Kruskal
 
+Realiza o corte de vertices e segue pela aresta com menor peso de **NAO** forme um ciclo
+
 Ordene arestas por peso; percorra nessa ordem, adicionando uma aresta se unir componentes diferentes. No início, cada vértice está em seu próprio conjunto. **Find(u)** informa em qual conjunto está u; se Find(u)=Find(v), já há caminho entre eles na floresta e adicionar uv formaria ciclo. Se forem conjuntos diferentes, aceite uv e faça **Union(u,v)** para mesclá-los. Essa estrutura de conjuntos disjuntos verifica componentes. Com ordenação, o custo é $O(E\log E)$ (a ordenação domina); a memória auxiliar é $O(V)$. Empates podem resultar em AGM diferente com mesmo custo.
 
 ![Um quadro intermediário da execução de Kruskal reproduzido dos slides, com arestas selecionadas destacadas.](Slides/kruskal-exemplo-slide-50.png)
@@ -143,6 +145,8 @@ Ordene arestas por peso; percorra nessa ordem, adicionando uma aresta se unir co
 **Figura 2. Fonte: slide 50 do PDF [“12-AGM - Prim - Kruskal”](<Slides/12-AGM - Prim - Kruskal.pdf>).** A árvore à direita é o conjunto de arestas aceitas até aquele quadro; no grafo à esquerda, as arestas já consideradas aparecem riscadas na lista ordenada. A regra para cada item é simples: se seus extremos ainda estão em componentes diferentes, aceite; se já existe um caminho entre eles na floresta construída, rejeite porque fecharia ciclo.
 
 ### Prim
+
+Realiza o corte de vertices e segue pela aresta com menor peso **guloso**
 
 Cresce uma árvore a partir de um vértice: a cada passo escolhe aresta de menor peso que sai da árvore para um vértice fora dela. Com heap e lista de adjacência, $O(E\log V)$. Para grafos desconexos, reinicie por componente se quiser floresta.
 

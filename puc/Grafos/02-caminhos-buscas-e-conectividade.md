@@ -298,7 +298,7 @@ Kosaraju encontra todas as CFCs em duas buscas em profundidade e uma inversão d
 **Figura 5. Fonte: slide 61 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** As setas do desenho são as do grafo reverso, e os tempos vêm da primeira DFS. Os contornos destacam grupos identificados como componentes; a sequência de finalização determina por onde começar a segunda busca.
 
 1. Faça uma DFS completa em G e anote cada vértice quando sua chamada termina. Se G tiver partes desconexas, reinicie em cada vértice ainda branco.
-2. Construa $G^T$ invertendo cada arco.
+2. Construa $G^T$ invertendo cada arco. (grafo transposto)
 3. Ordene os vértices do maior para o menor tempo de término da primeira DFS.
 4. Percorra essa ordem. Sempre que encontrar vértice ainda não visitado, faça uma DFS em $G^T$. Todos os vértices alcançados nessa busca formam uma CFC.
 
