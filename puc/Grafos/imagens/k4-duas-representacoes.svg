@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270"><style>text{font:16px sans-serif;fill:#172554}.e{stroke:#334155;stroke-width:3}.v{fill:#2563eb;stroke:white;stroke-width:2}</style><text x="160" y="28" text-anchor="middle">Mesmo K₄: desenho com cruzamento</text><text x="570" y="28" text-anchor="middle">Representação planar equivalente</text><g class="e"><path d="M100 80L220 80M100 80L160 200M220 80L160 200M100 80L220 200M220 80L100 200M100 200L220 200"/></g><g class="v"><circle cx="100" cy="80" r="9"/><circle cx="220" cy="80" r="9"/><circle cx="100" cy="200" r="9"/><circle cx="220" cy="200" r="9"/></g><g><text x="86" y="68">a</text><text x="228" y="68">b</text><text x="84" y="224">c</text><text x="228" y="224">d</text></g><g class="e"><path d="M500 65L630 65L680 155L565 225L450 155Z M500 65L565 225M630 65L450 155"/></g><g class="v"><circle cx="500" cy="65" r="9"/><circle cx="630" cy="65" r="9"/><circle cx="680" cy="155" r="9"/><circle cx="565" cy="225" r="9"/><circle cx="450" cy="155" r="9"/></g><g><text x="485" y="52">a</text><text x="635" y="52">b</text><text x="690" y="158">c</text><text x="562" y="250">d</text><text x="430" y="158">e</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" viewBox="0 0 760 280" role="img" aria-labelledby="title desc">
+  <title id="title">Duas representações do mesmo grafo K4</title>
+  <desc id="desc">À esquerda, as seis arestas de K4 incluem duas diagonais que se cruzam. À direita, o mesmo grafo aparece como um triângulo com um vértice interno ligado aos três vértices externos, sem cruzamentos.</desc>
+  <style>text{font:16px sans-serif;fill:#172554}.edge{stroke:#334155;stroke-width:3;fill:none}.vertex{fill:#2563eb;stroke:white;stroke-width:2}</style>
+  <text x="180" y="28" text-anchor="middle" font-weight="bold">Mesmo K₄: desenho com cruzamento</text>
+  <text x="570" y="28" text-anchor="middle" font-weight="bold">Representação planar equivalente</text>
+  <g class="edge">
+    <path d="M100 80L220 80L220 200L100 200Z M100 80L220 200 M220 80L100 200"/>
+  </g>
+  <g class="vertex">
+    <circle cx="100" cy="80" r="10"/><circle cx="220" cy="80" r="10"/>
+    <circle cx="100" cy="200" r="10"/><circle cx="220" cy="200" r="10"/>
+  </g>
+  <g><text x="82" y="70">a</text><text x="228" y="70">b</text><text x="82" y="224">c</text><text x="228" y="224">d</text></g>
+  <g class="edge">
+    <path d="M500 75L650 75L575 215Z M500 75L575 135 M650 75L575 135 M575 215L575 135"/>
+  </g>
+  <g class="vertex">
+    <circle cx="500" cy="75" r="10"/><circle cx="650" cy="75" r="10"/>
+    <circle cx="575" cy="215" r="10"/><circle cx="575" cy="135" r="10"/>
+  </g>
+  <g><text x="480" y="67">a</text><text x="660" y="67">b</text><text x="580" y="238">c</text><text x="585" y="132">d</text></g>
+</svg>

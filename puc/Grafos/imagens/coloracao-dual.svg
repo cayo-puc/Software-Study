@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260"><style>text{font:16px sans-serif;fill:#172554}.e{stroke:#334155;stroke-width:3;fill:none}.v{fill:#172554}</style><text x="180" y="25" text-anchor="middle">Mapa / faces do grafo</text><text x="575" y="25" text-anchor="middle">Grafo dual</text><path d="M55 60L180 60L180 185L55 185Z" fill="#fecaca"/><path d="M180 60L305 60L305 185L180 185Z" fill="#bfdbfe"/><path d="M55 185L180 185L180 230L55 230Z" fill="#bbf7d0"/><path d="M180 185L305 185L305 230L180 230Z" fill="#fde68a"/><g class="e"><path d="M55 60H305V230H55Z M180 60V230M55 185H305"/></g><text x="110" y="130">A</text><text x="235" y="130">B</text><text x="110" y="218">C</text><text x="235" y="218">D</text><g class="e"><path d="M500 90L620 90L620 175L500 175Z M500 90L500 175M620 90L620 175M500 90L620 175"/></g><circle class="v" cx="500" cy="90" r="8"/><circle class="v" cx="620" cy="90" r="8"/><circle class="v" cx="500" cy="175" r="8"/><circle class="v" cx="620" cy="175" r="8"/><text x="485" y="75">A</text><text x="626" y="75">B</text><text x="480" y="197">C</text><text x="626" y="197">D</text><text x="380" y="140">→</text><text x="380" y="235" text-anchor="middle">Vértices do dual = faces do desenho à esquerda</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" viewBox="0 0 760 280" role="img" aria-labelledby="title desc">
+  <title id="title">Quatro regiões e o grafo dual</title>
+  <desc id="desc">À esquerda, um mapa dividido em quatro regiões retangulares. À direita, o grafo dual é um ciclo de quatro vértices: cada aresta representa uma fronteira compartilhada. Regiões que só se encontram num ponto não são adjacentes.</desc>
+  <style>text{font:16px sans-serif;fill:#172554}.boundary{stroke:#334155;stroke-width:3;fill:none}.dual-edge{stroke:#334155;stroke-width:3;fill:none}.dual-vertex{fill:#172554}</style>
+  <text x="180" y="28" text-anchor="middle" font-weight="bold">Mapa com quatro regiões</text>
+  <text x="575" y="28" text-anchor="middle" font-weight="bold">Grafo dual (ciclo C₄)</text>
+  <path d="M55 60H180V185H55Z" fill="#fecaca"/>
+  <path d="M180 60H305V185H180Z" fill="#bfdbfe"/>
+  <path d="M55 185H180V230H55Z" fill="#bbf7d0"/>
+  <path d="M180 185H305V230H180Z" fill="#fde68a"/>
+  <g class="boundary"><path d="M55 60H305V230H55Z M180 60V230 M55 185H305"/></g>
+  <text x="110" y="130">A</text><text x="235" y="130">B</text><text x="110" y="218">C</text><text x="235" y="218">D</text>
+  <text x="380" y="145" text-anchor="middle" font-size="24">→</text>
+  <g class="dual-edge"><path d="M500 90H620V190H500Z"/></g>
+  <g class="dual-vertex"><circle cx="500" cy="90" r="9"/><circle cx="620" cy="90" r="9"/><circle cx="500" cy="190" r="9"/><circle cx="620" cy="190" r="9"/></g>
+  <text x="480" y="84">A</text><text x="630" y="84">B</text><text x="480" y="212">C</text><text x="630" y="212">D</text>
+  <text x="380" y="255" text-anchor="middle">Uma aresta no dual para cada fronteira compartilhada</text>
+</svg>
