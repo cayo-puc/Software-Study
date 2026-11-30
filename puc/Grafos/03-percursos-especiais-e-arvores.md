@@ -8,6 +8,14 @@
 
 Um **circuito Euleriano** percorre cada aresta exatamente uma vez e retorna à origem; um **caminho Euleriano** percorre cada aresta uma vez sem exigir retorno. Um **ciclo Hamiltoniano** visita cada vértice exatamente uma vez e retorna ao início; um caminho Hamiltoniano visita cada vértice uma vez. Euler trata de **arestas**, Hamilton de **vértices**.
 
+| Pergunta | Euler | Hamilton |
+|---|---|---|
+| O que precisa ser usado/visitado? | Cada aresta exatamente uma vez | Cada vértice exatamente uma vez |
+| Pode repetir vértices? | Sim, pode voltar a um vértice | Não, num caminho/ciclo Hamiltoniano os vértices não se repetem |
+| Analogia | Percorrer cada rua uma vez | Visitar cada cidade uma vez |
+
+Exemplo que separa as ideias: no triângulo A–B–C–A com uma ponta C–D, a sequência D–C–A–B–C usa cada aresta uma vez (Euler), mas repete C. Já D–C–A–B visita os quatro vértices uma vez (Hamilton), porém não percorre a aresta B–C. Uma sequência pode cumprir um objetivo e não o outro.
+
 O problema histórico das pontes de Königsberg pergunta se seria possível caminhar pela cidade cruzando cada ponte exatamente uma vez. Ao trocar cada região por vértice e cada ponte por aresta, a pergunta vira: “o grafo tem caminho Euleriano?”. Isso explica a origem da ideia de modelar um problema real com vértices e arestas; a pergunta não é sobre visitar cada região uma única vez.
 
 ### Condições úteis em grafos não direcionados
@@ -35,6 +43,22 @@ Fleury constrói uma trilha Euleriana escolhendo a cada passo uma aresta dispon�
 
 Considere o ciclo A–B–C–D–A. Todos os graus são pares. Iniciando em A, escolha AB, depois BC, CD e DA. Cada aresta aparece uma única vez e retorna a A. Em um ciclo, qualquer início/direção funciona; a regra sobre pontes não altera a escolha inicial.
 
+Um exemplo com uma ponte mostra por que Fleury precisa dessa regra:
+
+![Dois triângulos unidos pela ponte C–D, usada por último na trilha de Fleury.](imagens/fleury-ponte.svg)
+
+Os dois triângulos são ligados apenas por C–D. Os vértices C e D têm grau 3 (ímpar); os outros têm grau 2. Portanto, existe trilha Euleriana aberta de C até D. Comece no vértice ímpar C:
+
+| Passo | Aresta escolhida | Por que essa escolha? |
+|---|---|---|
+| 1 | C–A | Não é ponte; ainda há outro caminho no triângulo esquerdo |
+| 2 | A–B | É a única aresta não usada que sai de A |
+| 3 | B–C | Fecha o triângulo esquerdo; voltamos a C |
+| 4 | C–D | Agora é a única aresta não usada que sai de C; podemos cruzar |
+| 5–7 | D–E, E–F, F–D | Percorre todas as arestas restantes e termina em D |
+
+Se, no passo 1, atravessássemos C–D, gastaríamos a única ligação entre os triângulos. Poderíamos completar o triângulo da direita, mas ficaríamos sem como voltar ao da esquerda para usar A–B–C. Fleury evita essa escolha enquanto houver outra saída.
+
 ## 3. Árvores
 
 ![Árvore enraizada com raiz r, dois níveis de descendentes e quatro folhas.](imagens/arvore-enraizada.svg)
@@ -52,13 +76,19 @@ Uma prova da contagem: toda árvore com pelo menos dois vértices tem folha (por
 
 Uma **floresta** é acíclica, possivelmente desconexa; com n vértices e c componentes, tem $n-c$ arestas. Em árvore com n≥2, há pelo menos duas folhas.
 
+Pense numa árvore como uma rede de caminhos sem voltas: entre dois pontos existe um único caminho. Se houvesse dois caminhos diferentes entre os mesmos pontos, eles formariam um ciclo; se não houvesse caminho nenhum, o grafo seria desconexo. Por isso a árvore com n vértices precisa ter exatamente n−1 arestas: cada nova aresta deve conectar um vértice ainda separado, sem criar volta.
+
 ### Enraizamento e vocabulário
 
 Escolher uma raiz organiza uma árvore em relações pai/filho. **Folha** não tem filhos (em árvore não enraizada, grau 1, com ressalva da árvore de um vértice); **altura** é a maior distância da raiz a uma folha; **ancestral/descendente** descrevem a relação ao longo dos pais. Árvores modelam hierarquias, sintaxe, índices e decisões.
 
+No desenho, r é a raiz, a e b são filhos de r, e c,d,e,f são folhas: não têm filhos. Em uma estrutura de pastas, por exemplo, a raiz pode ser a pasta principal, subpastas são descendentes e arquivos sem subpastas correspondem a folhas.
+
 ## 4. Árvores geradoras
 
 Uma árvore geradora de G é subgrafo que contém todos os vértices e é uma árvore. Todo grafo conexo possui uma árvore geradora: execute DFS/BFS e mantenha as arestas que descobrem cada vértice. Uma floresta geradora tem uma árvore por componente.
+
+Se G é uma rede de cidades conectada por estradas, uma árvore geradora mantém todas as cidades ligadas, mas remove estradas redundantes que fechariam ciclos. Para n cidades, ela tem n−1 estradas. Se o objetivo for minimizar o custo total dessas estradas, procuramos uma **árvore geradora mínima** (Prim e Kruskal, no caderno 04).
 
 ## 5. Ordenação topológica
 
@@ -76,6 +106,16 @@ Tempo $O(V+E)$. Em DAG, sempre há pelo menos um vértice de grau zero: se todos
 ### Exemplo resolvido
 
 Dependências: A→C, B→C, C→D. Inicialmente graus de entrada A=0, B=0, C=2, D=1. Emita A e B (a ordem entre eles pode variar); C passa a 0 e é emitido; então D. Resultado A,B,C,D. Também B,A,C,D é válido. DFS oferece outro método: em DAG, ordenar por tempo decrescente de término; uma aresta de retorno detecta ciclo.
+
+| Momento | Graus de entrada restantes | Fila de grau zero | Ação |
+|---|---|---|---|
+| inicial | A:0, B:0, C:2, D:1 | A, B | começa com tarefas sem pré-requisito |
+| retira A | B:0, C:1, D:1 | B | remove a dependência A→C |
+| retira B | C:0, D:1 | C | agora C já não depende de A ou B |
+| retira C | D:0 | D | remove C→D |
+| retira D | nenhum vértice restante | vazia | ordenação completa |
+
+Se ao final sobrarem vértices que nunca chegaram a grau zero, há um ciclo de dependências. Por exemplo, A→B e B→A obrigariam cada tarefa a esperar pela outra; não existe primeira tarefa que pudesse começar.
 
 **Como conferir uma ordem candidata:** percorra todos os arcos e confirme que a origem sempre aparece antes do destino. Se qualquer arco apontar para uma posição anterior, a ordem não respeita a dependência. Uma ordem válida não precisa ser única: tarefas sem caminho de dependência entre si podem trocar de posição.
 

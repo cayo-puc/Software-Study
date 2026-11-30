@@ -145,7 +145,7 @@ Portanto, uma aresta entre vértices de níveis 0 e 3 seria impossível em uma B
 
 ## 3. Busca em profundidade (DFS)
 
-![Estados dos vértices durante uma execução de DFS mostrados nos slides da disciplina.](Slides/dfs-slide-03.png)
+![Estados dos vértices durante uma execução de DFS mostrados nos slides da disciplina.](imagens/dfs-slide-03.png)
 
 **Figura 2. Fonte: slide 3 do PDF “07-Busca em profundidade”, Prof. Luiz Henrique.** O slide distingue vértice branco (ainda não descoberto), cinza (descoberto, mas com vizinhos por examinar) e preto (explorado por completo). A imagem foi renderizada da página 3 do PDF; a sequência de cores é útil para entender a recursão e o retorno.
 
@@ -200,6 +200,19 @@ Durante uma busca em profundidade (DFS) em um grafo direcionado, as arestas pode
 
 ## 4. Alcançabilidade, conectividade e componentes
 
+Antes dos detalhes, esta tabela separa perguntas que parecem parecidas, mas pedem respostas diferentes:
+
+| Conceito | Pergunta em linguagem simples | Ferramenta/resultado |
+|---|---|---|
+| Alcançabilidade | Saindo de u, consigo chegar a v seguindo as setas? | BFS/DFS ou fecho transitivo |
+| Componente conexa | Quais vértices ficam no mesmo grupo se as arestas não têm direção? | Uma busca por grupo |
+| Componente fortemente conexa | Quais vértices de um dígrafo conseguem ir e voltar entre si? | Kosaraju usa DFS e o grafo transposto |
+| Corte | Que conjunto de vértices ou arestas preciso remover para separar partes? | Identificar vulnerabilidades da rede |
+| Articulação / ponte | Um único vértice / uma única aresta cuja remoção separa o grafo? | Casos mínimos de cortes |
+| $\kappa(G)$ / $\lambda(G)$ | Quantos vértices / quantas arestas, no mínimo, precisam falhar para desconectar? | Medidas de robustez |
+
+Uma analogia útil é uma rede de ruas. **Alcançabilidade** pergunta se existe uma rota de A até B. **Componentes** identificam bairros entre os quais há rotas. Um **corte** é um conjunto de ruas ou cruzamentos que, fechado, separa os bairros. Uma ponte ou articulação é um ponto único de falha. Em ruas de mão única (dígrafo), ida e volta são perguntas diferentes; por isso estudamos componentes fortemente conexas e usamos o grafo com todas as setas invertidas.
+
 ### Alcançabilidade
 
 Em um dígrafo, dizemos que **v é alcançável a partir de u** quando existe um caminho dirigido de u até v, seguindo as setas no sentido correto. Se houver A→B, isso permite ir de A para B; não permite concluir que B alcança A. A alcançabilidade em dígrafos, portanto, não é necessariamente simétrica.
@@ -216,7 +229,7 @@ Em um grafo **não direcionado**, conectado significa que há caminho entre qual
 
 **Figura 3.** As partes em verde e azul são componentes conexas distintas; G está isolado e forma sua própria componente. Embora D e E apareçam próximos no papel, não há caminho entre eles: posição não cria aresta.
 
-![Exemplo dos slides em que cada contorno pontilhado delimita uma componente conexa maximal.](Slides/componentes-slide-40.png)
+![Exemplo dos slides em que cada contorno pontilhado delimita uma componente conexa maximal.](imagens/componentes-slide-40.png)
 
 **Figura 4. Fonte: slide 40 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** O contorno pontilhado agrupa vértices que estão conectados entre si. Não há caminho entre contornos diferentes. As componentes são maximais: todo vértice que pudesse ser incorporado sem perder a conexão já está dentro do contorno.
 
@@ -293,7 +306,7 @@ Para o exemplo, ao permitir B como intermediário, já sabemos que A alcança B 
 
 Kosaraju encontra todas as CFCs em duas buscas em profundidade e uma inversão dos arcos. A aula 09 apresenta o exemplo por meio de tempos de descoberta/finalização e do grafo $G^R$.
 
-![Quadro do exemplo de Kosaraju nos slides, com tempos da primeira DFS e o grafo reverso $G^R$.](Slides/kosaraju-slide-61.png)
+![Quadro do exemplo de Kosaraju nos slides, com tempos da primeira DFS e o grafo reverso $G^R$.](imagens/kosaraju-slide-61.png)
 
 **Figura 5. Fonte: slide 61 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** As setas do desenho são as do grafo reverso, e os tempos vêm da primeira DFS. Os contornos destacam grupos identificados como componentes; a sequência de finalização determina por onde começar a segunda busca.
 
@@ -332,7 +345,7 @@ Um **corte** é um conjunto de elementos cuja remoção separa o grafo. Os eleme
 
 Em um grafo conexo, um **corte de arestas** é um conjunto $F\subseteq E$ cuja remoção deixa o grafo desconexo. O tamanho do corte é $|F|$. Uma única aresta que, removida, desconecta o grafo é uma **ponte**.
 
-![Exemplo dos slides de um corte de arestas: remover as duas arestas destacadas isola o vértice c.](Slides/corte-arestas-slide-70.png)
+![Exemplo dos slides de um corte de arestas: remover as duas arestas destacadas isola o vértice c.](imagens/corte-arestas-slide-70.png)
 
 **Figura 6. Fonte: slide 70 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** As duas arestas verdes formam um corte: sem elas, c fica separado dos outros vértices. O conjunto precisa ser removido como um todo; nenhuma das duas, sozinha, precisa ser ponte.
 
@@ -344,7 +357,7 @@ $$
 
 São exatamente as arestas que cruzam a linha divisória. Removê-las impede qualquer caminho entre S e o restante. O conjunto S não pode ser vazio nem conter todos os vértices se queremos uma partição não trivial.
 
-![Nos slides, a fronteira de S é construída escolhendo todas as arestas com uma ponta dentro e outra fora.](Slides/corte-fronteira-slide-75.png)
+![Nos slides, a fronteira de S é construída escolhendo todas as arestas com uma ponta dentro e outra fora.](imagens/corte-fronteira-slide-75.png)
 
 **Figura 7. Fonte: slide 75 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** Esse corte é definido por uma partição dos vértices; a fronteira contém as arestas que atravessam a partição. É uma maneira sistemática de formar um corte de arestas.
 
@@ -352,13 +365,13 @@ No exemplo do slide, $S=\{a,c,e\}$. As arestas que cruzam para fora são $\delta
 
 Um **corte de vértices** é um conjunto $S\subseteq V$ cuja remoção (junto com as arestas incidentes) desconecta o grafo ou o torna trivial, conforme a convenção do material. Uma articulação é um corte de vértices de tamanho 1 que aumenta o número de componentes.
 
-![Corte de vértices {a,e} mostrado nos slides: a remoção separa o conjunto restante.](Slides/corte-vertices-slide-65.png)
+![Corte de vértices {a,e} mostrado nos slides: a remoção separa o conjunto restante.](imagens/corte-vertices-slide-65.png)
 
 **Figura 8. Fonte: slide 65 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** O corte contém dois vértices, a e e. Remover esses vértices e todas as arestas incidentes separa o grafo em partes. Portanto, é um corte de vértices, mas nenhum dos dois precisa ser uma articulação sozinho.
 
 ### Conectividade por vértices e por arestas
 
-A **conectividade por vértices** $\kappa(G)$ é o menor tamanho de um corte de vértices; a **conectividade por arestas** $\lambda(G)$ é o menor tamanho de um corte de arestas. A **conectividade mínima** $\delta(G)$ é o menor grau de qualquer vértice. Para grafo conexo não trivial, vale
+A **conectividade por vértices** $\kappa(G)$ é o menor número de vértices que precisamos remover para desconectar o grafo; a **conectividade por arestas** $\lambda(G)$ é o menor número de arestas que precisamos remover. O **grau mínimo** $\delta(G)$ é apenas o menor grau entre os vértices. Para grafo conexo não trivial, vale
 
 $$
 \kappa(G)\leq\lambda(G)\leq\delta(G).
@@ -366,7 +379,7 @@ $$
 
 Em palavras: $\kappa$ mede quantos vértices é preciso remover para separar a rede; $\lambda$ mede quantas arestas; $\delta$ é o menor número de conexões que um vértice tem. Um vértice de grau mínimo pode ser isolado removendo todas as suas arestas incidentes, o que explica $\lambda\leq\delta$. A relação não diz que os três valores sempre são iguais.
 
-![Resumo de conectividade por vértices κ, por arestas λ e grau mínimo δ nos slides.](Slides/conectividade-kappa-lambda-slide-80.png)
+![Resumo de conectividade por vértices κ, por arestas λ e grau mínimo δ nos slides.](imagens/conectividade-kappa-lambda-slide-80.png)
 
 **Figura 9. Fonte: slide 80 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** O slide compara os dois grafos: os números de cortes mínimos podem ser diferentes mesmo quando os desenhos têm estrutura parecida.
 
@@ -374,17 +387,17 @@ Em palavras: $\kappa$ mede quantos vértices é preciso remover para separar a r
 
 Em um grafo conexo, um vértice $v$ é **articulação** (ou vértice de corte) se removê-lo aumenta o número de componentes conexas. Ele é um ponto único de falha: todas as rotas entre certas partes passam por v.
 
-![Exemplo da aula: remover o vértice c separa o grafo em duas componentes.](Slides/articulacao-slide-84.png)
+![Exemplo da aula: remover o vértice c separa o grafo em duas componentes.](imagens/articulacao-slide-84.png)
 
 **Figura 10. Fonte: slide 84 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** A figura mostra o que testar: apague c e todas as arestas que tocam c. O lado esquerdo e o direito deixam de ter caminho entre si; logo c é articulação.
 
 Uma aresta $e$ é **ponte** (ou aresta de corte) se removê-la aumenta o número de componentes. Pense em ruas: se uma única rua liga um bairro ao restante, ela é ponte; uma rota alternativa significa que aquela rua não é ponte.
 
-![Exemplo da aula: a aresta b–e é uma ponte.](Slides/ponte-slide-87.png)
+![Exemplo da aula: a aresta b–e é uma ponte.](imagens/ponte-slide-87.png)
 
 **Figura 11. Fonte: slide 87 do PDF [“09-Conectividade-Separabilidade - Kosaraju”](<Slides/09-Conectividade-Separabilidade - Kosaraju.pdf>).** Ao remover b–e, e fica isolado, então a aresta é ponte.
 
-![A aresta a–c não é ponte porque a remoção preserva um caminho entre os vértices.](Slides/nao-ponte-slide-89.png)
+![A aresta a–c não é ponte porque a remoção preserva um caminho entre os vértices.](imagens/nao-ponte-slide-89.png)
 
 **Figura 12. Fonte: slide 89 do mesmo PDF.** A–C é uma aresta do ciclo a–b–c–a. Se a–c for retirada, ainda existe o caminho alternativo a–b–c; logo, sua remoção não desconecta o grafo e ela não é ponte.
 

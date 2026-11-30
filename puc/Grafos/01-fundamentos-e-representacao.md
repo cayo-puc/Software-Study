@@ -128,6 +128,10 @@ Linha $i$, coluna $j$ contém 1 quando existe aresta entre os vértices correspo
 
 ### Matriz de incidência
 
+![Slide do professor que apresenta a dimensão da matriz de incidência em um dígrafo.](imagens/representacao-slide-03.png)
+
+**Figura 2. Fonte: página 3 do PDF [“03-Representação de grafo”](<Slides/03-Representação de grafo.pdf>).** A ideia principal do slide é a dimensão: uma linha por vértice e uma coluna por aresta. A tabela abaixo mostra o que se coloca nessas células.
+
 Linhas são vértices, colunas são arestas. Com colunas $e_1=AB,e_2=AC,e_3=BC,e_4=CD$:
 
 | Vértice | e₁ = AB | e₂ = AC | e₃ = BC | e₄ = CD |

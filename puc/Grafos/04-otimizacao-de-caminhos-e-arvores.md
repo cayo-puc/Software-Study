@@ -22,11 +22,11 @@ Formalmente, para caminho $P=(v_0=s,v_1,\ldots,v_k=t)$, seu custo é $w(P)=\sum_
 
 ## 2. Dijkstra
 
-![Exemplo de execução de Dijkstra nos slides: grafo direcionado, conjunto já processado e rótulos de distância/predecessor.](Slides/dijkstra-exemplo-slide-30.png)
+![Exemplo de execução de Dijkstra nos slides: grafo direcionado, conjunto já processado e rótulos de distância/predecessor.](imagens/dijkstra-exemplo-slide-30.png)
 
 **Figura 1. Fonte: slide 30 do PDF [“13-Caminho Mínimo - Dijkstra”](<Slides/13-Caminho Mínimo - Dijkstra.pdf>).** O slide acompanha uma execução: o conjunto $S$ contém vértices já escolhidos, e a tabela registra a melhor distância conhecida e o predecessor que permite reconstruir o caminho. Uma distância ainda infinita significa “nenhum caminho conhecido até agora”, não que o vértice não exista. Os valores mudam a cada relaxamento.
 
-Mantém estimativa de distância; repetidamente fixa o vértice ainda não fixado com menor estimativa e relaxa suas arestas. **Relaxar** u→v significa testar se $d[u]+w(u,v)<d[v]$; se sim, atualizar d[v] e pai[v]. Pesos não negativos são essenciais para que uma distância fixada não melhore depois.
+Mantém estimativas de distância. Em cada rodada, escolhe o vértice ainda não confirmado com a menor estimativa e examina suas arestas. **Relaxar** uma aresta u→v é perguntar: “chegar a v passando por u fica mais barato do que a melhor opção que eu já conheço?”. Em símbolos, compare $d[u]+w(u,v)$ com $d[v]$; se o primeiro valor for menor, atualize a distância de v e anote u como seu predecessor. Pesos não negativos são essenciais para que uma distância confirmada não melhore depois.
 
 ```text
 dist[s] = 0; demais dist = infinito
@@ -177,21 +177,17 @@ Uma seleção com `n - 1` arestas que contém um ciclo não consegue conectar to
 
 ### Kruskal
 
-Realiza o corte de vertices e segue pela aresta com menor peso de **NAO** forme um ciclo
+Kruskal começa com cada vértice sozinho e considera as arestas da mais barata para a mais cara. Aceite uma aresta se ela juntar duas partes que ainda não estavam conectadas; rejeite-a se já houver um caminho entre seus extremos, pois ela fecharia um ciclo. Continue até todas as partes se unirem. Em termos de implementação, **Find(u)** informa a qual parte u pertence; se Find(u)=Find(v), a aresta seria rejeitada. Caso contrário, aceite-a e use **Union(u,v)** para juntar as partes. Com ordenação, o custo é $O(E\log E)$ (a ordenação domina); a memória auxiliar é $O(V)$. Empates podem resultar em árvores diferentes com o mesmo custo mínimo.
 
-Ordene arestas por peso; percorra nessa ordem, adicionando uma aresta se unir componentes diferentes. No início, cada vértice está em seu próprio conjunto. **Find(u)** informa em qual conjunto está u; se Find(u)=Find(v), já há caminho entre eles na floresta e adicionar uv formaria ciclo. Se forem conjuntos diferentes, aceite uv e faça **Union(u,v)** para mesclá-los. Essa estrutura de conjuntos disjuntos verifica componentes. Com ordenação, o custo é $O(E\log E)$ (a ordenação domina); a memória auxiliar é $O(V)$. Empates podem resultar em AGM diferente com mesmo custo.
-
-![Um quadro intermediário da execução de Kruskal reproduzido dos slides, com arestas selecionadas destacadas.](Slides/kruskal-exemplo-slide-50.png)
+![Um quadro intermediário da execução de Kruskal reproduzido dos slides, com arestas selecionadas destacadas.](imagens/kruskal-exemplo-slide-50.png)
 
 **Figura 2. Fonte: slide 50 do PDF [“12-AGM - Prim - Kruskal”](<Slides/12-AGM - Prim - Kruskal.pdf>).** A árvore à direita é o conjunto de arestas aceitas até aquele quadro; no grafo à esquerda, as arestas já consideradas aparecem riscadas na lista ordenada. A regra para cada item é simples: se seus extremos ainda estão em componentes diferentes, aceite; se já existe um caminho entre eles na floresta construída, rejeite porque fecharia ciclo.
 
 ### Prim
 
-Realiza o corte de vertices e segue pela aresta com menor peso **guloso**
+Prim começa por um vértice e mantém uma única árvore em crescimento. A cada passo, escolha a aresta mais barata que liga um vértice já incluído a um vértice que ainda está fora; assim, a árvore aumenta sem se partir em componentes separadas. Uma aresta mais barata entre dois vértices de fora espera, porque ainda não ajuda a conectar a árvore atual ao restante. Com heap e lista de adjacência, $O(E\log V)$. Para grafos desconexos, reinicie por componente se quiser uma floresta.
 
-Cresce uma árvore a partir de um vértice: a cada passo escolhe aresta de menor peso que sai da árvore para um vértice fora dela. Com heap e lista de adjacência, $O(E\log V)$. Para grafos desconexos, reinicie por componente se quiser floresta.
-
-![Quadro da execução de Prim nos slides: vértices já inseridos na árvore e arestas candidatas à fronteira.](Slides/prim-exemplo-slide-30.png)
+![Quadro da execução de Prim nos slides: vértices já inseridos na árvore e arestas candidatas à fronteira.](imagens/prim-exemplo-slide-30.png)
 
 **Figura 3. Fonte: slide 30 do PDF [“12-AGM - Prim - Kruskal”](<Slides/12-AGM - Prim - Kruskal.pdf>).** A região escura indica vértices já inseridos na AGM parcial; a aresta pontilhada está em análise. Prim não escolhe simplesmente “a menor aresta do grafo”: a escolha precisa cruzar a fronteira entre o que já está conectado e o que ainda falta. Uma aresta mais barata inteiramente fora da árvore espera até que um de seus extremos entre.
 

@@ -1,6 +1,6 @@
 # Teoria dos Grafos
 
-Índice de estudo da disciplina, organizado a partir dos materiais disponibilizados. A pasta [`Slides/`](Slides/) contém os PDFs de aula preservados. Os títulos dos arquivos confirmam o escopo abaixo; como os PDFs não puderam ser extraídos página a página neste ambiente, exemplos e detalhes devem ser conferidos nos slides originais antes de serem tratados como transcrição literal da aula.
+Índice de estudo da disciplina, organizado a partir dos materiais disponibilizados. A pasta [`Slides/`](Slides/) contém somente os PDFs de aula preservados. Recortes de páginas usados para ilustrar as anotações e diagramas próprios ficam em [`imagens/`](imagens/), com indicação da origem quando são imagens do professor. Os títulos dos PDFs confirmam o escopo abaixo; exemplos e detalhes devem ser conferidos nos slides originais antes de serem tratados como transcrição literal da aula.
 
 ## Cadernos
 
@@ -38,7 +38,7 @@ Os números 11 e 18–20 não aparecem no conjunto encontrado. Isso registra ape
 
 - **Conteúdo de aula confirmado pelo acervo:** títulos dos PDFs e páginas inspecionadas dos slides 09, 12, 13 e 21. A sequência nominal foi mantida, com materiais sem número encaixados pelo tema.
 - **Complementação didática:** definições formais, explicações, pseudocódigo, exemplos novos, demonstrações curtas e complexidades incluídas nos cadernos. Não são transcrições dos slides.
-- **Recursos visuais:** a apostila de planaridade preserva imagens dos slides 31, 32 e 36 em [`imagens/`](imagens/). Renderizações identificadas também foram incluídas para DFS (slide 07, página 3), conectividade/Kosaraju/cortes (slide 09, páginas 40, 61, 65, 70, 75, 80, 84, 87 e 89), Dijkstra (slide 13, página 30), Prim (slide 12, página 30) e Kruskal (slide 12, página 50). Cada imagem tem sua origem identificada no caderno.
+- **Recursos visuais:** recortes de páginas dos slides 03, 07, 09, 12, 13 e 21 estão em [`imagens/`](imagens/), nunca misturados aos PDFs em `Slides/`. Foram incluídos recortes de DFS (slide 07, página 3), conectividade/Kosaraju/cortes (slide 09, páginas 40, 61, 65, 70, 75, 80, 84, 87 e 89), Prim (slide 12, página 30), Kruskal (slide 12, página 50), Dijkstra (slide 13, página 30) e planaridade (slides 21, páginas 31, 32 e 36). Cada recorte tem sua origem identificada no caderno.
 - **Diagramas didáticos:** arquivos SVG em [`imagens/`](imagens/) ajudam a explicar fundamentos, matrizes, grafos bipartidos, percursos, componentes, fluxo e coloração. Cada diagrama acompanha o exemplo descrito e não é atribuído ao professor.
 - **Anotações pessoais:** conceitos legíveis nas fotos do caderno foram transcritos e desenvolvidos nos cadernos de fundamentos, caminhos/buscas e percursos/árvores; as imagens manuscritas serviram como fonte do aluno, não como conteúdo dos slides.
 - **Referências adicionais:** livros clássicos indicados no caderno de referências. Para exemplos e detalhes efetivamente cobrados em aula, consultar sempre o PDF correspondente.
