@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300"><rect width="820" height="300" rx="16" fill="#f7f9fc"/><g stroke="#47627f" stroke-width="3" fill="none"><path d="M100 150L310 75M100 150L310 225M310 75L520 150M310 225L520 150M520 150L720 150"/></g><g fill="#fff" stroke="#193b5a" stroke-width="4"><circle cx="100" cy="150" r="28"/><circle cx="310" cy="75" r="28"/><circle cx="310" cy="225" r="28"/><circle cx="520" cy="150" r="28"/><circle cx="720" cy="150" r="28"/></g><g font-family="Arial" font-size="20" text-anchor="middle" fill="#162b3f"><text x="100" y="157">s</text><text x="310" y="82">a</text><text x="310" y="232">b</text><text x="520" y="157">c</text><text x="720" y="157">t</text></g><g font-family="Arial" font-size="16" text-anchor="middle" fill="#a23b2a"><text x="205" y="95">3/3</text><text x="205" y="215">2/2</text><text x="415" y="100">3/3</text><text x="415" y="215">2/2</text><text x="620" y="138">5/6</text></g><text x="410" y="282" font-family="Arial" font-size="17" text-anchor="middle" fill="#34495e">Rótulos fluxo/capacidade em uma solução máxima de valor 5</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340" role="img" aria-labelledby="title desc">
+  <title id="title">Fluxo máximo de valor cinco e corte mínimo de capacidade cinco</title>
+  <desc id="desc">Na rede s-a 3/3, s-b 2/2, a-b 1/1, a-t 2/2, b-t 3/3, o fluxo total é cinco. A linha tracejada separa S igual a s de T igual a a,b,t; as duas arestas que cruzam o corte têm capacidades 3 e 2, totalizando cinco.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#475569"/></marker></defs>
+  <style>text{font:18px sans-serif;fill:#172554}.edge{stroke:#475569;stroke-width:3.5;fill:none;marker-end:url(#arrow)}.cutedge{stroke:#dc2626;stroke-width:5;fill:none;marker-end:url(#arrow)}.node{fill:#fff;stroke:#193b5a;stroke-width:4}</style>
+  <text x="410" y="28" text-anchor="middle" font-weight="bold">Valor do fluxo = capacidade do corte = 5</text>
+  <path d="M220 55V275" stroke="#dc2626" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="115" y="72" text-anchor="middle" font-weight="bold">S = {s}</text><text x="505" y="72" text-anchor="middle" font-weight="bold">T = {a,b,t}</text>
+  <path class="cutedge" d="M125 140L292 91"/><path class="cutedge" d="M125 160L292 219"/>
+  <path class="edge" d="M320 107V203"/><path class="edge" d="M348 87L675 145"/><path class="edge" d="M348 223L675 155"/>
+  <g class="node"><circle cx="100" cy="150" r="26"/><circle cx="320" cy="80" r="26"/><circle cx="320" cy="230" r="26"/><circle cx="705" cy="150" r="26"/></g>
+  <g text-anchor="middle"><text x="100" y="157">s</text><text x="320" y="87">a</text><text x="320" y="237">b</text><text x="705" y="157">t</text></g>
+  <g text-anchor="middle" font-weight="bold"><text x="205" y="115" fill="#b91c1c">3/3</text><text x="205" y="207" fill="#b91c1c">2/2</text><text x="350" y="160">1/1</text><text x="500" y="105">2/2</text><text x="500" y="213">3/3</text></g>
+  <text x="410" y="310" text-anchor="middle">Cada rótulo é fluxo/capacidade. As arestas vermelhas cruzam o corte e já estão saturadas.</text>
+</svg>

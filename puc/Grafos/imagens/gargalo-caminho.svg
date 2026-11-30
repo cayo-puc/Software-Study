@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="260" viewBox="0 0 820 260" role="img" aria-labelledby="title desc">
+  <title id="title">Como encontrar o gargalo de um caminho aumentante</title>
+  <desc id="desc">No caminho s para a para b para t, as capacidades são 8, 3 e 6. O arco a para b, com capacidade 3, é o gargalo; portanto, três unidades atravessam cada arco.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#475569"/></marker><marker id="redarrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#dc2626"/></marker></defs>
+  <style>text{font:19px sans-serif;fill:#172554}.node{fill:#fff;stroke:#193b5a;stroke-width:4}.edge{stroke:#475569;stroke-width:4;marker-end:url(#arrow)}.limit{stroke:#dc2626;stroke-width:6;marker-end:url(#redarrow)}</style>
+  <text x="410" y="30" text-anchor="middle" font-weight="bold">Um caminho aumentante: s → a → b → t</text>
+  <path class="edge" d="M115 125H265"/><path class="limit" d="M315 125H465"/><path class="edge" d="M515 125H675"/>
+  <circle class="node" cx="90" cy="125" r="25"/><circle class="node" cx="290" cy="125" r="25"/><circle class="node" cx="490" cy="125" r="25"/><circle class="node" cx="700" cy="125" r="25"/>
+  <g text-anchor="middle"><text x="90" y="132">s</text><text x="290" y="132">a</text><text x="490" y="132">b</text><text x="700" y="132">t</text></g>
+  <text x="195" y="100" text-anchor="middle">capacidade 8</text><text x="395" y="100" text-anchor="middle" fill="#b91c1c" font-weight="bold">capacidade 3</text><text x="595" y="100" text-anchor="middle">capacidade 6</text>
+  <rect x="190" y="180" width="440" height="54" rx="12" fill="#fee2e2"/><text x="410" y="214" text-anchor="middle" fill="#991b1b" font-weight="bold">Gargalo = menor capacidade = 3 unidades</text>
+</svg>

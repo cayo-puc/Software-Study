@@ -1,79 +1,174 @@
 # Fluxo máximo
 
-> **Aulas identificadas no acervo:** Ford–Fulkerson (16); Edmonds–Karp e Dinic (17). A rede e os cálculos numéricos deste caderno são exemplos didáticos novos.
+> **Aulas no acervo:** Ford–Fulkerson (16); Edmonds–Karp e Dinic (17). Os exemplos numéricos e os diagramas passo a passo abaixo foram feitos para explicar as ideias; não são transcrições dos slides.
 
-## 1. Rede de fluxo
+## 1. O que o problema pergunta?
 
-Uma rede é um dígrafo com fonte s, sorvedouro t e capacidade não negativa $c(u,v)$ em cada arco. Um fluxo $f$ satisfaz:
+Imagine uma rede de canos, estradas ou conexões de dados. Há um ponto de partida, chamado **fonte** $s$, e um ponto de chegada, chamado **sorvedouro** $t$. Cada seta representa uma ligação que só aceita uma quantidade limitada.
 
-1. **Capacidade:** $0\le f(u,v)\le c(u,v)$.
-2. **Conservação:** para todo vértice interno v, fluxo que entra = fluxo que sai.
+- **Capacidade** é o limite da ligação: quanto, no máximo, pode passar.
+- **Fluxo** é o que está passando agora. Pode ser menor do que a capacidade.
+- **Valor do fluxo** é a quantidade total que sai da fonte e chega ao sorvedouro.
 
-O valor do fluxo é o fluxo líquido que sai de s (equivalentemente, entra em t). Busca-se maximizá-lo. Aplicações: banda de rede, alocação, logística e capacidade de produção.
+Por exemplo, uma ligação de capacidade 10 pode estar transportando fluxo 4. Não confundimos “cabe até 10” com “estão passando 10”.
 
-Uma forma simples de imaginar a rede é como um conjunto de canos: a **capacidade** é o máximo que cabe por unidade de tempo e o **fluxo** é o que está passando agora. Um cano pode ter capacidade 10 e estar levando apenas 4. Em qualquer ponto intermediário, o que chega precisa sair: a água não desaparece nem se acumula ali. Só a fonte produz fluxo e só o sorvedouro o recebe.
+Um fluxo válido precisa respeitar duas regras:
 
-## 2. Rede residual e caminho aumentante
+1. **Não ultrapassar os limites:** em cada seta, fluxo enviado ≤ capacidade.
+2. **Conservar o fluxo nos pontos intermediários:** tudo que chega a um ponto que não é fonte nem destino precisa sair dele. O fluxo não some nem aparece no meio da rede.
 
-![Rede de fluxo didática com rótulos fluxo/capacidade em uma solução de valor cinco.](imagens/rede-fluxo.svg)
+O objetivo é encontrar o maior valor possível que a rede consegue levar de $s$ até $t$.
 
-**Figura 1.** Cada rótulo mostra fluxo/capacidade. A conservação vale: em a entram e saem 3; em b entram e saem 2; em c entram 5 e saem 5. Na fonte saem 5 e no sorvedouro entram 5. Como os dois arcos que saem da fonte estão saturados, não há caminho aumentante a partir de s; o fluxo de valor 5 é máximo.
+## 2. Gargalo: o menor limite do caminho
 
-Essa figura é uma rede ilustrativa própria. O exemplo numérico a seguir usa outra rede para tornar visível como Ford–Fulkerson pode precisar de um caminho aumentante adicional.
+Considere o caminho $s\to a\to b\to t$. As capacidades das três ligações são 8, 3 e 6. A quantidade que pode percorrer o **caminho inteiro** é limitada pela ligação mais estreita:
 
-O residual indica quanto fluxo ainda pode ser enviado. Para arco u→v, capacidade residual direta é $c(u,v)-f(u,v)$; também existe arco reverso v→u com residual $f(u,v)$, que permite desfazer parte de uma decisão anterior. Um **caminho aumentante** de s a t usa somente arcos de capacidade residual positiva. Aumente pelo gargalo, o menor residual no caminho.
+![Caminho com capacidades 8, 3 e 6; a ligação a–b é o gargalo de capacidade 3.](imagens/gargalo-caminho.svg)
 
-**Exemplo de arco reverso:** se já enviamos 2 unidades de A para B, o residual guarda também a possibilidade de voltar de B para A em até 2 unidades. Usar esse retorno não cria capacidade no problema original; significa cancelar parte da escolha anterior para abrir espaço a uma rota melhor. Ao alterar um caminho, subtraia o valor enviado nos arcos reversos e some nos arcos diretos.
+O **gargalo** é o menor valor entre as capacidades residuais do caminho:
 
-## 3. Ford–Fulkerson
+$$
+\min(8,3,6)=3.
+$$
 
-Comece com fluxo zero. Enquanto existir caminho aumentante, envie nele o gargalo e atualize a rede residual. Quando não houver caminho, o fluxo é máximo (teorema fluxo máximo/corte mínimo). Com capacidades inteiras e busca por caminho simples, termina; com capacidades irracionais, variantes de escolha podem não terminar. O tempo depende do valor do fluxo para implementação básica, tipicamente $O(E\cdot |f^*|)$ com capacidades inteiras e aumento unitário no pior caso, logo pseudo-polinomial.
+Logo, enviamos **3 unidades em cada uma das três setas**. São as mesmas três unidades viajando em sequência: primeiro passam por $s\to a$, depois por $a\to b$ e, por fim, por $b\to t$. Não somamos os três números: não são três cargas separadas.
 
-### Exemplo calculado
+| Ligação | Capacidade original | Fluxo enviado agora | Ainda cabe no sentido da seta? |
+|---|---:|---:|---:|
+| $s\to a$ | 8 | 3 | $8-3=5$ |
+| $a\to b$ | 3 | 3 | $3-3=0$ |
+| $b\to t$ | 6 | 3 | $6-3=3$ |
 
-Capacidades: s→a=3, s→b=2, a→b=1, a→t=2, b→t=3.
+A ligação $a\to b$ ficou **saturada**: atingiu a capacidade total e não aceita mais fluxo para a frente. Isso não impede que outras rotas da rede sejam usadas.
 
-| Rodada | Caminho encontrado | Residual no caminho | Gargalo enviado | O que mudou |
-|---|---|---|---:|---|
-| 1 | s→a→t | 3, 2 | 2 | Envia 2 por a→t; restam 1 em s→a e 0 em a→t |
-| 2 | s→b→t | 2, 3 | 2 | Envia 2 por s→b; restam 0 em s→b e 1 em b→t |
-| 3 | s→a→b→t | 1, 1, 1 | 1 | Usa a capacidade restante de s→a, a→b e b→t |
+## 3. Rede residual: o que ainda dá para fazer?
 
-Depois das três rodadas, s envia 3 para a e 2 para b; a envia 2 para t e 1 para b; b envia 3 para t. Assim, em a entram 3 e saem 3; em b entram 2+1 e saem 3. A fonte envia $3+2=5$ e o destino recebe $2+3=5$.
+A **rede residual** é um mapa atualizado das opções restantes. Ela responde duas perguntas para cada ligação:
 
-Valor total 5. A capacidade total que sai de s também é 5, portanto nenhum fluxo pode exceder esse limite; o encontrado é máximo.
+- Quanto ainda posso enviar para a frente? Para $u\to v$, é capacidade original menos fluxo já usado.
+- Quanto posso cancelar de uma decisão anterior? Se já enviei fluxo de $u$ para $v$, aparece uma opção residual de retorno $v\to u$ com esse valor.
 
-## 4. Edmonds–Karp
+![Fluxo 3/8, 3/3 e 3/6 no caminho; embaixo, capacidades residuais diretas e opções de retorno.](imagens/residual-caminho.svg)
 
-É Ford–Fulkerson escolhendo sempre um caminho aumentante com menor número de arestas por BFS na rede residual. A escolha torna a complexidade polinomial: $O(VE^2)$. Serve para qualquer capacidade não negativa; útil para redes pequenas/médias e demonstração conceitual. Cada atualização precisa manter corretamente os arcos reversos residuais.
+No exemplo, restam 5 unidades em $s\to a$, **zero** em $a\to b$ e 3 em $b\to t$. As setas vermelhas tracejadas mostram que até 3 unidades poderiam voltar no sentido contrário, caso seja útil cancelar parte do fluxo anterior.
 
-**Como a BFS escolhe:** começa em s, visita primeiro os vértices a uma aresta de distância, depois os a duas, e assim por diante. A primeira vez que t é alcançado, o caminho reconstruído tem o menor número de arcos residuais. “Mais curto” aqui significa menos arestas, não menor soma de capacidades.
+Um caminho de $s$ até $t$ usando apenas setas residuais com capacidade positiva é um **caminho aumentante**. Para usá-lo:
 
-## 5. Dinic
+1. Leia o residual de cada seta do caminho.
+2. Pegue o menor residual: esse é o novo gargalo $\Delta$.
+3. Some $\Delta$ ao fluxo nas setas percorridas para a frente.
+4. Nas setas de retorno, retire $\Delta$ do fluxo da ligação original correspondente.
+5. Atualize a rede residual e procure outro caminho.
 
-Dinic também usa BFS para formar níveis (distância em arestas a partir de s) e depois envia **fluxo bloqueador** por caminhos que avançam de nível em nível, até não haver mais caminho no grafo de níveis. Repete construção de níveis. Complexidade geral $O(V^2E)$; há limites melhores em classes específicas, mas não são necessários para a implementação introdutória. Em grafos esparsos costuma ser competitivo.
+As setas de retorno não são novas estradas da rede original. Elas são uma ferramenta para corrigir uma escolha e redirecionar o fluxo.
 
-No exemplo anterior, a primeira BFS forma os níveis: s fica no nível 0; a e b, no nível 1; t, no nível 2. O grafo de níveis só permite avançar para o próximo nível. Dinic consegue enviar 2 por s→a→t e 2 por s→b→t na mesma fase; nenhum outro caminho desse grafo de níveis pode levar mais fluxo porque s→b fica saturado. Ao refazer a BFS na residual, aparece o caminho mais longo s→a→b→t, que ainda leva 1. O total chega a 5. O termo **bloqueador** quer dizer que, depois de procurar todos os caminhos admissíveis naquela fase, não resta caminho s–t usando somente os níveis atuais; não significa necessariamente que o fluxo global já seja máximo.
+### Por que precisamos permitir cancelamentos?
 
-## 6. Corte mínimo e leitura do resultado
+Imagine capacidades iguais a 1 nas ligações $s\to a$, $s\to b$, $a\to b$, $a\to t$ e $b\to t$. Se a primeira escolha for $s\to a\to b\to t$, usamos a ligação $a\to b$. Depois, a rede residual oferece a rota $s\to b\to a\to t$: a seta $b\to a$ cancela o fluxo que tinha sido colocado em $a\to b$. Assim, uma unidade pode seguir $s\to a\to t$ e outra $s\to b\to t$, totalizando 2.
 
-Um corte (S,T) particiona vértices com s∈S e t∈T. Sua capacidade soma capacidades originais dos arcos que saem de S para T. O teorema max-flow min-cut afirma que o valor máximo do fluxo é a menor capacidade de corte. Após terminar o algoritmo, os vértices alcançáveis de s na residual formam S de um corte mínimo.
+![Duas rodadas: a segunda usa o arco residual b–a para desfazer o fluxo anterior em a–b e abrir uma rota melhor.](imagens/arco-reverso-exemplo.svg)
 
-**Conferência no exemplo:** separamos $S=\{s\}$ e $T=\{a,b,t\}$. Os arcos que cruzam da fonte para o outro lado são s→a (capacidade 3) e s→b (capacidade 2); a capacidade do corte é 5. Nenhum fluxo pode atravessar esse corte com mais de 5 unidades. Como já construímos fluxo 5, temos uma prova curta de que não há solução melhor.
+Isso mostra por que olhar apenas para as capacidades originais não basta: uma ligação saturada não pode ser usada mais para a frente, mas seu arco residual de retorno ainda pode permitir reorganizar o fluxo.
 
-## 7. Erros comuns
+O resultado dessa correção é: $s\to a=1$, $s\to b=1$, $a\to b=0$, $a\to t=1$ e $b\to t=1$. Em $a$ entra 1 e sai 1; em $b$ entra 1 e sai 1. A ligação $a\to b$ foi liberada para que o fluxo pudesse ser redistribuído.
 
-- Ignorar arcos reversos: pode impedir a correção de uma escolha anterior.
-- Somar fluxos que entram em s ou saem de t sem usar fluxo líquido.
-- Violar conservação em vértices intermediários.
-- Confundir capacidade com fluxo atualmente enviado.
-- Alegar complexidade de Ford–Fulkerson independente dos valores de capacidade.
+## 4. Ford–Fulkerson: repetir até não haver caminho
 
-## 8. Exercícios
+Ford–Fulkerson é a ideia geral de procurar e usar caminhos aumentantes. Em linguagem simples:
 
-1. Em um caminho aumentante, qual quantidade deve ser enviada? **Resposta:** mínimo residual ao longo dele, o gargalo.
-2. Para que servem as arestas reversas residuais? **Resposta:** permitir reduzir fluxo enviado anteriormente e redirecioná-lo.
-3. Edmonds–Karp difere de Ford–Fulkerson na escolha do quê? **Resposta:** usa BFS para escolher caminho aumentante com menos arestas.
+```text
+comece com fluxo zero
+enquanto houver caminho de s até t na rede residual:
+    gargalo = menor residual nesse caminho
+    atualize o fluxo e os residuais ao longo do caminho
+quando não houver caminho, pare
+```
+
+Cada atualização mantém a conservação: em um ponto intermediário do caminho, a mesma quantidade $\Delta$ entra e sai. Se nenhum caminho residual chegar a $t$, já não há como aumentar o valor do fluxo.
+
+Com capacidades inteiras, cada aumento envia pelo menos uma unidade inteira; como a capacidade total é finita, o processo termina. Com capacidades irracionais, escolhas ruins de caminhos podem produzir uma sequência infinita de aumentos cada vez menores; por isso a regra de Edmonds–Karp dá uma garantia de término e tempo polinomial para capacidades não negativas.
+
+### Exemplo completo: três aumentos
+
+Agora use a rede com capacidades $s\to a=3$, $s\to b=2$, $a\to b=1$, $a\to t=2$ e $b\to t=3$. Em cada quadro abaixo, os números junto às setas são os **residuais antes da rodada**; as setas verdes são o caminho escolhido.
+
+![Três passos de Ford–Fulkerson: primeiro s–a–t com gargalo 2, depois s–b–t com gargalo 2, por fim s–a–b–t com gargalo 1.](imagens/ford-fulkerson-tres-rodadas.svg)
+
+| Rodada | Caminho | Residuais lidos na ordem do caminho | Gargalo | Valor total depois da rodada |
+|---|---|---|---:|---:|
+| 1 | $s\to a\to t$ | 3, 2 | $\min(3,2)=2$ | 2 |
+| 2 | $s\to b\to t$ | 2, 3 | $\min(2,3)=2$ | 4 |
+| 3 | $s\to a\to b\to t$ | 1, 1, 1 | $\min(1,1,1)=1$ | 5 |
+
+Na terceira rodada, as mesmas 1 unidade passam por três arestas em sequência. Aumentamos o valor total de 4 para 5 — não para 7. O valor do fluxo é contado uma vez, na saída da fonte (ou na entrada do destino).
+
+No final, os fluxos são $s\to a=3$, $s\to b=2$, $a\to b=1$, $a\to t=2$ e $b\to t=3$:
+
+- Em $a$: entram 3 e saem $2+1=3$.
+- Em $b$: entram $2+1=3$ e saem 3.
+- A fonte envia $3+2=5$; o destino recebe $2+3=5$.
+
+Conferir esses balanços é uma boa forma de encontrar erro de conta.
+
+## 5. Edmonds–Karp: qual caminho escolhe?
+
+**Edmonds–Karp é Ford–Fulkerson com uma regra para escolher o caminho:** usa busca em largura (BFS) na rede residual. A BFS prefere o caminho com **menos arestas**. “Mais curto”, aqui, não quer dizer menor soma de capacidades nem maior gargalo; significa menor número de setas.
+
+Na rede do exemplo, $s\to a\to t$ tem duas arestas; a BFS pode escolhê-lo primeiro. Depois escolhe $s\to b\to t$, também com duas. Quando esses caminhos deixam de estar disponíveis, resta $s\to a\to b\to t$, com três. O gargalo ainda é calculado do mesmo modo: mínimo dos residuais encontrados no caminho.
+
+O uso de BFS garante tempo $O(VE^2)$, independentemente do valor numérico das capacidades. A rede pode ter capacidades não inteiras; a condição é que sejam não negativas.
+
+## 6. Dinic: enviar vários caminhos na mesma fase
+
+Dinic também começa com BFS. Ela coloca cada vértice em um **nível**, conforme o menor número de setas residuais a partir de $s$. Na primeira fase do exemplo:
+
+| Nível | Vértices |
+|---:|---|
+| 0 | $s$ |
+| 1 | $a,b$ |
+| 2 | $t$ |
+
+Na fase, só se usam setas que avançam de um nível para o seguinte. Assim, Dinic pode enviar 2 por $s\to a\to t$ e 2 por $s\to b\to t$. A ligação $a\to b$ não serve nessa fase: $a$ e $b$ estão no mesmo nível, então ela não avança. Quando não há mais fluxo para enviar respeitando esses níveis, a fase acabou.
+
+Dinic então refaz a BFS na rede residual. Agora aparece uma rota mais longa, $s\to a\to b\to t$, que ainda transporta 1. O valor total chega a 5. O conjunto de caminhos que bloqueia novas passagens **na fase atual** é chamado fluxo bloqueador; ele não quer dizer, por si só, que o fluxo máximo global já foi atingido. O algoritmo geral tem tempo $O(V^2E)$.
+
+## 7. Corte mínimo: como provar que já chegamos ao máximo?
+
+Um **corte** divide os vértices em dois grupos $S$ e $T$, com a fonte em $S$ e o destino em $T$. Sua capacidade é a soma das capacidades originais das setas que saem de $S$ e entram em $T$.
+
+Toda unidade que chega ao destino precisa atravessar esse corte. Portanto, o fluxo nunca pode ser maior do que a capacidade de qualquer corte. O teorema **fluxo máximo = corte mínimo** diz que, ao terminar o algoritmo, o maior fluxo possível é igual à menor capacidade de corte.
+
+![Fluxo final com os arcos saturados que cruzam o corte S={s}; fluxo e capacidade do corte valem 5.](imagens/rede-fluxo.svg)
+
+No exemplo, separamos $S=\{s\}$ e $T=\{a,b,t\}$. Só duas setas cruzam a linha: $s\to a$, de capacidade 3, e $s\to b$, de capacidade 2. A capacidade do corte é $3+2=5$. Já encontramos fluxo 5, então não pode existir fluxo maior. Essa igualdade é uma prova de que a resposta está certa.
+
+## 8. Como os três métodos se relacionam?
+
+| Método | O que faz em cada etapa | Lembrete |
+|---|---|---|
+| Ford–Fulkerson | Escolhe um caminho aumentante e envia seu gargalo | A ideia geral; a escolha pode variar |
+| Edmonds–Karp | Escolhe o caminho residual com menos arestas, usando BFS | Continua enviando o gargalo do caminho |
+| Dinic | Forma níveis com BFS e envia caminhos admissíveis em conjunto | Refaz os níveis quando a fase fica bloqueada |
+
+Todos atualizam a rede residual e podem usar arcos de retorno. A diferença é principalmente **como organizam a busca** pelos caminhos.
+
+## 9. Erros comuns
+
+- Usar a capacidade original em vez do residual atualizado.
+- Somar as capacidades das arestas do caminho para calcular o gargalo. Deve-se pegar o **menor** residual.
+- Enviar o gargalo em apenas uma aresta. Ele atravessa **todas** as arestas do caminho.
+- Somar a mesma carga uma vez por aresta; cada unidade que percorre o caminho conta uma vez no valor total.
+- Esquecer que um arco residual reverso cancela fluxo anterior; ele não é uma nova ligação original.
+- Não conferir conservação nos vértices intermediários.
+- Dizer que o fluxo é máximo sem explicar por que não há aumento possível ou sem apresentar um corte que prove o limite.
+
+## 10. Exercícios rápidos
+
+1. Um caminho tem residuais 9, 5 e 7. Qual é o gargalo? **Resposta:** 5. Envie 5 por cada uma das três setas; são as mesmas unidades ao longo do caminho.
+2. Depois de enviar 3 numa ligação com capacidade 3, quanto resta no sentido original? **Resposta:** zero. A ligação está saturada.
+3. Se foram enviados 2 de $a$ para $b$, o que significa o residual reverso $b\to a=2$? **Resposta:** podemos cancelar até 2 unidades da escolha $a\to b$ e redirecionar o fluxo.
+4. Edmonds–Karp escolhe o caminho de maior capacidade? **Resposta:** não. A BFS escolhe um com menor número de arestas; depois calculamos o gargalo.
+5. Um fluxo de valor 8 atravessa um corte de capacidade 8. O que podemos concluir? **Resposta:** é máximo, pois nenhum fluxo pode superar a capacidade desse corte.
 
 ## Referências
 

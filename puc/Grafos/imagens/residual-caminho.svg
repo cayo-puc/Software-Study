@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" role="img" aria-labelledby="title desc">
+  <title id="title">Fluxo enviado e capacidades residuais no caminho s-a-b-t</title>
+  <desc id="desc">Depois de enviar três unidades num caminho de capacidades 8, 3 e 6, o fluxo/capacidade é 3/8, 3/3 e 3/6. Restam capacidades diretas 5, 0 e 3 e aparecem capacidades reversas 3, 3 e 3 para cancelar fluxo se necessário.</desc>
+  <defs>
+    <marker id="fwd" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#2563eb"/></marker>
+    <marker id="rev" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#dc2626"/></marker>
+  </defs>
+  <style>text{font:18px sans-serif;fill:#172554}.node{fill:#fff;stroke:#193b5a;stroke-width:4}.direct{stroke:#2563eb;stroke-width:4;marker-end:url(#fwd)}.reverse{stroke:#dc2626;stroke-width:3;stroke-dasharray:8 6;marker-end:url(#rev)}</style>
+  <text x="430" y="30" text-anchor="middle" font-weight="bold">Enviamos 3 unidades: a mesma carga passa por cada arco</text>
+  <g class="direct"><path d="M120 105H290"/><path d="M330 105H500"/><path d="M540 105H710"/></g>
+  <g class="node"><circle cx="95" cy="105" r="25"/><circle cx="305" cy="105" r="25"/><circle cx="515" cy="105" r="25"/><circle cx="735" cy="105" r="25"/></g>
+  <g text-anchor="middle"><text x="95" y="112">s</text><text x="305" y="112">a</text><text x="515" y="112">b</text><text x="735" y="112">t</text></g>
+  <g text-anchor="middle"><text x="205" y="78">fluxo/capacidade 3/8</text><text x="415" y="78">3/3</text><text x="625" y="78">3/6</text></g>
+  <text x="430" y="172" text-anchor="middle" font-weight="bold">Na rede residual: seta azul = ainda cabe; seta vermelha tracejada = pode cancelar</text>
+  <g class="direct"><path d="M120 220H280"/><path d="M330 220H500"/><path d="M540 220H710"/></g>
+  <g class="reverse"><path d="M290 292H120"/><path d="M500 292H330"/><path d="M710 292H540"/></g>
+  <g text-anchor="middle" font-weight="bold"><text x="95" y="263">s</text><text x="305" y="263">a</text><text x="515" y="263">b</text><text x="735" y="263">t</text></g>
+  <g text-anchor="middle"><text x="205" y="210">s→a: 5 restantes</text><text x="415" y="210">a→b: 0 restantes</text><text x="625" y="210">b→t: 3 restantes</text><text x="205" y="328" fill="#b91c1c">a→s: 3 de retorno</text><text x="415" y="328" fill="#b91c1c">b→a: 3 de retorno</text><text x="625" y="328" fill="#b91c1c">t→b: 3 de retorno</text></g>
+</svg>
